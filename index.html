@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pabloromancalero.github.io/Portfolio/">
   <link rel="stylesheet" href="styles.css">
+  <script type="module" src="demo.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -20,6 +21,7 @@
     <nav aria-label="Principal">
       <ul>
         <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#demo">Demo</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#tecnologias">Tecnologías</a></li>
         <li><a href="#contacto">Contacto</a></li>
@@ -49,6 +51,58 @@
           <p class="kind">El código es privado.</p>
         </div>
       </article>
+    </section>
+
+    <section id="demo" aria-labelledby="titulo-demo">
+      <h2 id="titulo-demo">Sigue un pedido</h2>
+      <p class="demo-intro">Una muestra de lo que programo en Odoo. Lleva una venta desde la oportunidad hasta la entrega y mira qué código hay detrás de cada paso. Los datos son inventados.</p>
+      <noscript><p>Esta demo necesita JavaScript.</p></noscript>
+
+      <div id="demo-app" hidden>
+        <ol class="steps" data-demo="steps" aria-label="Fases de la venta"></ol>
+
+        <div class="demo-columns">
+          <div class="record">
+            <div class="record-head">
+              <h3>Lámparas para Librería Faro</h3>
+              <p class="status" data-demo="status"></p>
+            </div>
+            <p class="hint" data-demo="hint"></p>
+
+            <div class="inputs">
+              <label>Cantidad
+                <input type="number" min="1" max="500" step="1" data-demo="quantity">
+              </label>
+              <label>Precio por unidad (€)
+                <input type="number" min="1" max="500" step="0.5" data-demo="price">
+              </label>
+              <label class="wide">
+                <span class="cost-line"><span data-demo="cost-label"></span> <span data-demo="cost-value"></span></span>
+                <input type="range" min="10" max="60" step="0.5" data-demo="cost">
+              </label>
+            </div>
+
+            <div class="figures">
+              <p>Total de la venta <strong data-demo="total"></strong></p>
+              <p data-demo="margin-box">Margen <strong data-demo="margin"></strong> <span data-demo="rate"></span></p>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="primary" data-demo="next"></button>
+              <button type="button" data-demo="lose">Marcar como perdida</button>
+            </div>
+          </div>
+
+          <div class="behind">
+            <h3>Qué ocurre por detrás</h3>
+            <p data-demo="note"></p>
+            <pre tabindex="0" role="region" aria-label="Código Python de este paso"><code data-demo="code"></code></pre>
+          </div>
+        </div>
+
+        <h3 class="log-title" id="titulo-historial">Historial</h3>
+        <ol class="log" data-demo="log" role="log" aria-labelledby="titulo-historial"></ol>
+      </div>
     </section>
 
     <section id="proyectos" aria-labelledby="titulo-proyectos">
