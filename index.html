@@ -1,56 +1,93 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Mi Portafolio</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pablo Román · Desarrollo móvil y web</title>
+  <meta name="description" content="Portfolio de Pablo Román: aplicaciones móviles con Flutter y Supabase, y aplicaciones web con Laravel y JavaScript.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Pablo Román · Desarrollo móvil y web">
+  <meta property="og:description" content="Aplicaciones móviles con Flutter y Supabase, y aplicaciones web con Laravel y JavaScript.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pabloromancalero.github.io/Portfolio/">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <header>
-    <h1>Tu Nombre</h1>
-    <p>Desarrollador Web | Diseñador | Freelance</p>
+  <header class="site-header">
+    <p class="site-name">Pablo Román</p>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+        <li><a href="https://github.com/PabloRomanCalero">GitHub</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <nav>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-
-  <div class="container">
-    <section id="sobre-mi" class="section">
-      <h2>Sobre mí</h2>
-      <p>Soy un desarrollador web apasionado por crear soluciones creativas y eficientes. Tengo experiencia en HTML, CSS, JavaScript y frameworks como React y Vue.</p>
+  <main id="contenido">
+    <section class="intro">
+      <h1>Desarrollo aplicaciones móviles y web, de la interfaz a la base de datos.</h1>
+      <p>Trabajo sobre todo con Flutter y Supabase en móvil, y con Laravel y JavaScript en web.</p>
     </section>
 
-    <section id="proyectos" class="section">
-      <h2>Proyectos</h2>
+    <section id="proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
 
-      <div class="project">
-        <h3>Proyecto 1</h3>
-        <p>Descripción breve del proyecto. Tecnologías usadas: HTML, CSS, JavaScript.</p>
-        <a href="#">Ver más</a>
-      </div>
+      <article class="project">
+        <div>
+          <h3>trueq</h3>
+          <p class="kind">App móvil</p>
+        </div>
+        <div>
+          <p class="summary">Intercambio de productos entre particulares.</p>
+          <p>Los productos se descubren deslizando tarjetas, seleccionadas según las categorías que más interesan a cada usuario. Para cerrar el intercambio hay chat en tiempo real con notificaciones push.</p>
+          <p class="stack">Flutter, Dart, Supabase, Google Maps</p>
+          <a href="https://github.com/PabloRomanCalero/trueq">Ver el código de trueq</a>
+        </div>
+      </article>
 
-      <div class="project">
-        <h3>Proyecto 2</h3>
-        <p>Otro proyecto interesante. Tecnologías usadas: React, Firebase.</p>
-        <a href="#">Ver más</a>
-      </div>
+      <article class="project">
+        <div>
+          <h3>Chicverse</h3>
+          <p class="kind">Aplicación web · TFG</p>
+        </div>
+        <div>
+          <p class="summary">Tienda de moda y red social en una sola web.</p>
+          <p>Los likes que reciben tus publicaciones se convierten en descuentos para la tienda. Incluye catálogo con control de stock por talla, carrito, pedidos y panel de administración.</p>
+          <p class="stack">Laravel, PHP, JavaScript, MySQL, Stripe</p>
+          <a href="https://github.com/PabloRomanCalero/ChicverseTFG">Ver el código de Chicverse</a>
+        </div>
+      </article>
 
+      <article class="project">
+        <div>
+          <h3>Beaver Siege</h3>
+          <p class="kind">Videojuego 2D</p>
+        </div>
+        <div>
+          <p class="summary">Supervivencia por oleadas contra el reloj.</p>
+          <p>Con tres vidas y un arco, hay que resistir hasta que termine el tiempo. La dificultad elegida marca el ritmo al que aparecen los enemigos, que al caer dejan corazones para recuperar vida.</p>
+          <p class="stack">Unity 6, C#</p>
+          <a href="https://github.com/PabloRomanCalero/Beaver-Siege">Ver el código de Beaver Siege</a>
+        </div>
+      </article>
     </section>
 
-    <section id="contacto" class="section">
-      <h2>Contacto</h2>
-      <p>¿Quieres trabajar conmigo? Escríbeme a: <a href="mailto:tucorreo@example.com">tucorreo@example.com</a></p>
+    <section id="tecnologias" aria-labelledby="titulo-tecnologias">
+      <h2 id="titulo-tecnologias">Tecnologías</h2>
+      <dl>
+        <div><dt>Móvil</dt><dd>Flutter, Dart, GetX</dd></div>
+        <div><dt>Web</dt><dd>PHP, Laravel, JavaScript, HTML, CSS, Astro</dd></div>
+        <div><dt>Datos y backend</dt><dd>Supabase, PostgreSQL, MySQL, API REST</dd></div>
+        <div><dt>Videojuegos</dt><dd>Unity, C#</dd></div>
+      </dl>
     </section>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; 2025 Tu Nombre. Todos los derechos reservados.</p>
+    <p>Pablo Román · <a href="https://github.com/PabloRomanCalero">github.com/PabloRomanCalero</a></p>
   </footer>
-
 </body>
 </html>
