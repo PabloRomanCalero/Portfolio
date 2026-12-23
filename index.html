@@ -3,174 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pablo Román · Desarrollo móvil y web</title>
+  <title>Pablo Román · Desarrollo en Odoo, móvil y web</title>
   <meta name="description" content="Portfolio de Pablo Román, en Valencia: módulos para Odoo con Python, apps móviles con Flutter y aplicaciones web con Laravel.">
-  <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Pablo Román · Desarrollo móvil y web">
-  <meta property="og:description" content="Aplicaciones móviles con Flutter y Supabase, y aplicaciones web con Laravel y JavaScript.">
+  <meta name="color-scheme" content="dark light">
+  <meta property="og:title" content="Pablo Román · Desarrollo en Odoo, móvil y web">
+  <meta property="og:description" content="Un portfolio que se recorre como un IDE.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pabloromancalero.github.io/Portfolio/">
   <link rel="stylesheet" href="styles.css">
-  <script type="module" src="demo.js"></script>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}
+  </script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-
-  <header class="site-header">
-    <p class="site-name">Pablo Román</p>
-    <nav aria-label="Principal">
+  <noscript>
+    <main class="plain">
+      <h1>Pablo Román</h1>
+      <p>Desarrollo módulos a medida para Odoo con Python en AC Fluid Automatización S.L., en Valencia, desde el 14 de julio de 2025. También hago aplicaciones móviles y web.</p>
       <ul>
-        <li><a href="#experiencia">Experiencia</a></li>
-        <li><a href="#demo">Demo</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#tecnologias">Tecnologías</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="https://github.com/PabloRomanCalero/trueq">trueq</a>: app móvil de intercambio de productos.</li>
+        <li><a href="https://github.com/PabloRomanCalero/ChicverseTFG">Chicverse</a>: tienda de moda y red social.</li>
+        <li><a href="https://github.com/PabloRomanCalero/Beaver-Siege">Beaver Siege</a>: juego 2D de supervivencia.</li>
       </ul>
-    </nav>
-  </header>
+      <p><a href="mailto:pabloromancalero@gmail.com">pabloromancalero@gmail.com</a></p>
+    </main>
+  </noscript>
 
-  <main id="contenido">
-    <section class="intro">
-      <h1>Desarrollo aplicaciones móviles y web, de la interfaz a la base de datos.</h1>
-      <p>Trabajo desde Valencia, España. También desarrollo módulos a medida para Odoo con Python.</p>
-    </section>
+  <div class="ide" id="ide" data-view="chat" hidden>
+    <a class="skip-link" href="#panel-chat">Saltar al contenido</a>
 
-    <section id="experiencia" aria-labelledby="titulo-experiencia">
-      <h2 id="titulo-experiencia">Experiencia</h2>
-
-      <article class="project">
-        <div>
-          <h3>AC Fluid Automatización S.L.</h3>
-          <p class="kind">Desarrollo en Odoo</p>
-          <p class="kind">Desde el 14 de julio de 2025</p>
-        </div>
-        <div>
-          <p class="summary">Módulos a medida para Odoo 17.</p>
-          <p>Adapto el CRM, las ventas, las compras y el inventario a la forma de trabajar de la empresa: oportunidades y visitas comerciales, cálculo de márgenes y costes, control de precios y fechas pendientes, y recepciones y entregas.</p>
-          <p class="stack">Python, Odoo, XML, PostgreSQL</p>
-          <p class="kind">El código es privado.</p>
-        </div>
-      </article>
-    </section>
-
-    <section id="demo" aria-labelledby="titulo-demo">
-      <h2 id="titulo-demo">Sigue un pedido</h2>
-      <p class="demo-intro">Una muestra de lo que programo en Odoo. Lleva una venta desde la oportunidad hasta la entrega y mira qué código hay detrás de cada paso. Los datos son inventados.</p>
-      <noscript><p>Esta demo necesita JavaScript.</p></noscript>
-
-      <div id="demo-app" hidden>
-        <ol class="steps" data-demo="steps" aria-label="Fases de la venta"></ol>
-
-        <div class="demo-columns">
-          <div class="record">
-            <div class="record-head">
-              <h3>Lámparas para Librería Faro</h3>
-              <p class="status" data-demo="status"></p>
-            </div>
-            <p class="hint" data-demo="hint"></p>
-
-            <div class="inputs">
-              <label>Cantidad
-                <input type="number" min="1" max="500" step="1" data-demo="quantity">
-              </label>
-              <label>Precio por unidad (€)
-                <input type="number" min="1" max="500" step="0.5" data-demo="price">
-              </label>
-              <label class="wide">
-                <span class="cost-line"><span data-demo="cost-label"></span> <span data-demo="cost-value"></span></span>
-                <input type="range" min="10" max="60" step="0.5" data-demo="cost">
-              </label>
-            </div>
-
-            <div class="figures">
-              <p>Total de la venta <strong data-demo="total"></strong></p>
-              <p data-demo="margin-box">Margen <strong data-demo="margin"></strong> <span data-demo="rate"></span></p>
-            </div>
-
-            <div class="actions">
-              <button type="button" class="primary" data-demo="next"></button>
-              <button type="button" data-demo="lose">Marcar como perdida</button>
-            </div>
-          </div>
-
-          <div class="behind">
-            <h3>Qué ocurre por detrás</h3>
-            <p data-demo="note"></p>
-            <pre tabindex="0" role="region" aria-label="Código Python de este paso"><code data-demo="code"></code></pre>
-          </div>
-        </div>
-
-        <h3 class="log-title" id="titulo-historial">Historial</h3>
-        <ol class="log" data-demo="log" role="log" aria-labelledby="titulo-historial"></ol>
+    <header class="topbar">
+      <button type="button" class="icon menu" id="menu" aria-expanded="false" aria-controls="sidebar" aria-label="Espacios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <p class="brand">Pablo Román</p>
+      <div class="views" role="group" aria-label="Panel visible">
+        <button type="button" data-show="chat">Chat</button>
+        <button type="button" data-show="code">Código</button>
+        <button type="button" data-show="terminal">Terminal</button>
       </div>
-    </section>
+    </header>
 
-    <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">Proyectos</h2>
+    <nav class="sidebar" id="sidebar" aria-label="Espacios de trabajo">
+      <p class="brand">Pablo Román</p>
+      <button type="button" class="search" id="open-palette">
+        <span>Buscar</span> <kbd>Ctrl K</kbd>
+      </button>
+      <div id="spaces"></div>
+    </nav>
 
-      <article class="project">
-        <div>
-          <h3>trueq</h3>
-          <p class="kind">App móvil</p>
+    <main class="workspace">
+      <div class="tabs" id="tabs" role="group" aria-label="Espacios abiertos"></div>
+
+      <section class="chat" id="panel-chat" tabindex="-1" aria-label="Conversación">
+        <div class="messages" id="messages" tabindex="0" role="region" aria-label="Mensajes"></div>
+        <div class="ask">
+          <div class="chips" id="chips" role="group" aria-label="Preguntas sugeridas"></div>
+          <form id="ask-form" class="composer">
+            <label for="ask" class="visually-hidden">Escribe una pregunta</label>
+            <input id="ask" type="text" autocomplete="off" placeholder="Pregúntame algo…" maxlength="200">
+            <button type="submit" class="send" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </button>
+          </form>
+          <p class="small">Las respuestas están preparadas de antemano. No hay ninguna IA detrás.</p>
         </div>
-        <div>
-          <p class="summary">Intercambio de productos entre particulares.</p>
-          <p>Los productos se descubren deslizando tarjetas, seleccionadas según las categorías que más interesan a cada usuario. Para cerrar el intercambio hay chat en tiempo real con notificaciones push.</p>
-          <p class="stack">Flutter, Dart, Supabase, Google Maps</p>
-          <a href="https://github.com/PabloRomanCalero/trueq">Ver el código de trueq</a>
-        </div>
-      </article>
+      </section>
 
-      <article class="project">
-        <div>
-          <h3>Chicverse</h3>
-          <p class="kind">Aplicación web · TFG</p>
-        </div>
-        <div>
-          <p class="summary">Tienda de moda y red social en una sola web.</p>
-          <p>Los likes que reciben tus publicaciones se convierten en descuentos para la tienda. Incluye catálogo con control de stock por talla, carrito, pedidos y panel de administración.</p>
-          <p class="stack">Laravel, PHP, JavaScript, MySQL, Stripe</p>
-          <a href="https://github.com/PabloRomanCalero/ChicverseTFG">Ver el código de Chicverse</a>
-        </div>
-      </article>
+      <div class="side">
+        <section class="code" aria-label="Código">
+          <div class="pane-head">
+            <h2 id="file-name"></h2>
+            <a id="file-link">Ver en GitHub</a>
+          </div>
+          <pre id="file" tabindex="0" role="region" aria-labelledby="file-name"></pre>
+        </section>
+        <section class="terminal" aria-label="Terminal">
+          <div class="pane-head"><h2>Terminal</h2></div>
+          <div class="screen" id="screen" tabindex="0" role="region" aria-label="Salida de la terminal">
+            <div id="output" role="log"></div>
+            <form id="terminal-form" class="prompt">
+              <label for="command"><span class="visually-hidden">Comando en </span><span class="path">~/pablo</span> $</label>
+              <input id="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200">
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
 
-      <article class="project">
-        <div>
-          <h3>Beaver Siege</h3>
-          <p class="kind">Videojuego 2D</p>
-        </div>
-        <div>
-          <p class="summary">Supervivencia por oleadas contra el reloj.</p>
-          <p>Con tres vidas y un arco, hay que resistir hasta que termine el tiempo. La dificultad elegida marca el ritmo al que aparecen los enemigos, que al caer dejan corazones para recuperar vida.</p>
-          <p class="stack">Unity 6, C#</p>
-          <a href="https://github.com/PabloRomanCalero/Beaver-Siege">Ver el código de Beaver Siege</a>
-        </div>
-      </article>
-    </section>
+    <footer class="status">
+      <span>Valencia, España</span>
+      <a href="mailto:pabloromancalero@gmail.com">pabloromancalero@gmail.com</a>
+      <a href="https://github.com/PabloRomanCalero">GitHub</a>
+      <button type="button" id="theme">Cambiar tema</button>
+    </footer>
 
-    <section id="tecnologias" aria-labelledby="titulo-tecnologias">
-      <h2 id="titulo-tecnologias">Tecnologías</h2>
-      <dl>
-        <div><dt>Lenguajes</dt><dd>Python, Dart, PHP, JavaScript, C#, HTML, CSS</dd></div>
-        <div><dt>Frameworks y plataformas</dt><dd>Odoo, Flutter, Laravel, Astro, Unity</dd></div>
-        <div><dt>Datos y backend</dt><dd>Supabase, PostgreSQL, MySQL, API REST</dd></div>
-        <div><dt>Integraciones</dt><dd>Stripe, Google Maps, OneSignal</dd></div>
-        <div><dt>Herramientas</dt><dd>Git, Linux</dd></div>
-      </dl>
-    </section>
-
-    <section id="contacto" aria-labelledby="titulo-contacto">
-      <h2 id="titulo-contacto">Contacto</h2>
-      <dl>
-        <div><dt>Correo</dt><dd><a href="mailto:pabloromancalero@gmail.com">pabloromancalero@gmail.com</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/PabloRomanCalero">PabloRomanCalero</a></dd></div>
-        <div><dt>Ubicación</dt><dd>Valencia, España</dd></div>
-      </dl>
-    </section>
-  </main>
-
-  <footer>
-    <p>Pablo Román</p>
-  </footer>
+    <dialog id="palette" aria-label="Buscar">
+      <label for="palette-input" class="visually-hidden">Buscar un espacio o una acción</label>
+      <input id="palette-input" type="text" autocomplete="off" placeholder="Ir a un espacio o hacer algo…">
+      <ul id="palette-list"></ul>
+      <p id="palette-empty" class="small" hidden>No hay resultados.</p>
+    </dialog>
+  </div>
 </body>
 </html>

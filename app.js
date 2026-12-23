@@ -1,0 +1,386 @@
+import { EMAIL, SPACES } from "./content.js";
+
+const $ = (id) => document.getElementById(id);
+const ide = $("ide");
+const conversations = new Map();
+const openTabs = ["sobre-mi"];
+let current = null;
+
+function element(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+const normalize = (text) =>
+  text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+const findSpace = (id) => SPACES.find((space) => space.id === id);
+
+/* Barra lateral y pestañas */
+
+function avatar(space) {
+  if (space.image) return element("img", { className: "avatar", src: space.image, alt: "", width: 36, height: 36 });
+  const box = element("span", { className: "avatar" });
+  box.setAttribute("aria-hidden", "true");
+  if (space.heart) {
+    box.classList.add("heart");
+    box.innerHTML =
+      '<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 1h3v1h1V1h3v3H7v1H6v1H5v1H4V6H3V5H2V4H1z"/></svg>';
+  } else {
+    box.textContent = space.badge;
+  }
+  return box;
+}
+
+function buildSidebar() {
+  for (const group of new Set(SPACES.map((space) => space.group))) {
+    const list = element("ul");
+    for (const space of SPACES.filter((item) => item.group === group)) {
+      const link = element(
+        "a",
+        { href: `#${space.id}` },
+        avatar(space),
+        element("span", {}, element("strong", { textContent: space.title }), element("small", { textContent: space.detail })),
+      );
+      link.dataset.space = space.id;
+      list.append(element("li", {}, link));
+    }
+    $("spaces").append(element("h2", { textContent: group }), list);
+  }
+}
+
+function renderTabs() {
+  $("tabs").replaceChildren(
+    ...openTabs.map((id) => {
+      const space = findSpace(id);
+      const link = element("a", { href: `#${id}`, textContent: space.title });
+      const tab = element("div", { className: "tab" }, link);
+      if (id === current.id) link.setAttribute("aria-current", "page");
+      if (openTabs.length > 1) {
+        const close = element("button", { type: "button", textContent: "×" });
+        close.setAttribute("aria-label", `Cerrar ${space.title}`);
+        close.addEventListener("click", () => closeTab(id));
+        tab.append(close);
+      }
+      return tab;
+    }),
+  );
+}
+
+function closeTab(id) {
+  const index = openTabs.indexOf(id);
+  openTabs.splice(index, 1);
+  if (id === current.id) location.hash = openTabs[Math.max(index - 1, 0)];
+  else renderTabs();
+  $("tabs").querySelector("a").focus();
+}
+
+/* Conversación */
+
+function conversation(space) {
+  if (!conversations.has(space.id)) {
+    const box = element("div", { className: "conversation" });
+    box.setAttribute("role", "log");
+    box.append(element("article", { className: "message", innerHTML: space.intro }));
+    conversations.set(space.id, { box, pending: [...space.questions] });
+  }
+  return conversations.get(space.id);
+}
+
+function renderChips() {
+  $("chips").replaceChildren(
+    ...conversation(current).pending.map((question) => {
+      const chip = element("button", { type: "button", textContent: question.ask });
+      chip.addEventListener("click", () => {
+        reply(question.ask, question);
+        ($("chips").querySelector("button") ?? $("ask")).focus();
+      });
+      return chip;
+    }),
+  );
+}
+
+function reply(text, question) {
+  const talk = conversation(current);
+  const answer = question
+    ? question.answer
+    : `<p>Para eso no tengo respuesta preparada. Escríbeme a <a href="mailto:${EMAIL}">${EMAIL}</a> y te contesto yo.</p>`;
+  const asked = element("p", { className: "asked", textContent: text });
+  talk.box.append(asked, element("article", { className: "message", innerHTML: answer }));
+  talk.pending = talk.pending.filter((item) => item !== question);
+  renderChips();
+  $("messages").scrollTo({ top: asked.offsetTop - 16 });
+}
+
+function matchQuestion(text) {
+  const words = normalize(text).split(/[^a-z0-9]+/);
+  const everywhere = [...current.questions, ...SPACES.flatMap((space) => space.questions)];
+  let best = null;
+  let bestScore = 0;
+  for (const question of everywhere) {
+    const score = question.words.filter((stem) => words.some((word) => word.startsWith(stem))).length;
+    if (score > bestScore) [best, bestScore] = [question, score];
+  }
+  return best;
+}
+
+/* Código */
+
+const KEYWORDS = {
+  python: "True|False|None",
+  dart: "final|int|for|return",
+  php: "class|extends|protected|public|function|foreach|as",
+  csharp: "public|class|float|int|void|foreach|in|new",
+};
+
+function tokenPattern(lang) {
+  if (lang === "xml") {
+    return /(?<comment><!--.*?-->)|(?<string>"[^"]*")|(?<keyword><[/?]?[\w]+|[/?]?>)|(?<name>[\w]+(?==))/g;
+  }
+  const comment = lang === "python" ? "#.*" : "\\/\\/.*";
+  return new RegExp(
+    `(?<comment>${comment})|(?<string>"[^"]*"|'[^']*')|(?<keyword>\\b(?:${KEYWORDS[lang]})\\b)|(?<number>\\b\\d+f?\\b)|(?<name>\\$?\\b\\w+(?=\\())`,
+    "g",
+  );
+}
+
+function highlight(line, pattern) {
+  const row = element("span", { className: "line" });
+  let last = 0;
+  for (const match of line.matchAll(pattern)) {
+    const type = Object.keys(match.groups).find((key) => match.groups[key] !== undefined);
+    row.append(line.slice(last, match.index), element("span", { className: `t-${type}`, textContent: match[0] }));
+    last = match.index + match[0].length;
+  }
+  row.append(`${line.slice(last)}\n`);
+  return row;
+}
+
+function renderFile() {
+  const { name, lang, link, source } = current.file;
+  $("file-name").textContent = name;
+  $("file-link").hidden = !link;
+  if (link) $("file-link").href = link;
+  $("file").replaceChildren(
+    element("code", {}, ...source.split("\n").map((line) => highlight(line, tokenPattern(lang)))),
+  );
+  $("file").scrollTo(0, 0);
+}
+
+/* Terminal */
+
+const fileNames = () => SPACES.map((space) => space.file.name);
+
+const COMMANDS = {
+  ayuda: () => [
+    "abrir <espacio>   abre un espacio, por ejemplo: abrir trueq",
+    "ls                lista los archivos",
+    "cat <archivo>     muestra un archivo",
+    "quien             quién soy",
+    "contacto          cómo escribirme",
+    "odoo -i pablo     instala el módulo",
+    "tema              cambia entre claro y oscuro",
+    "limpiar           vacía la terminal",
+  ],
+  abrir: (target) => {
+    const wanted = normalize(target).replace(/\s+/g, "-");
+    const space = SPACES.find((item) => item.id === wanted);
+    if (!space) return [`Espacios: ${SPACES.map((item) => item.id).join(", ")}`];
+    location.hash = space.id;
+    return [`Abriendo ${space.title}…`];
+  },
+  ls: () => fileNames(),
+  cat: (target) => {
+    const space = SPACES.find(({ file }) => target && (file.name === target || file.name.endsWith(`/${target}`)));
+    return space ? space.file.source.split("\n") : ["Indica un archivo de la lista:", ...fileNames()];
+  },
+  quien: () => ["Pablo Román. Desarrollo en Odoo, móvil y web. Valencia, España."],
+  contacto: () => [EMAIL, "https://github.com/PabloRomanCalero"],
+  odoo: () => [
+    "Cargando pablo…",
+    `Dependencias resueltas. ${SPACES.length} espacios cargados.`,
+    "Módulo pablo instalado. Para ponerlo en producción: contacto",
+  ],
+  tema: () => {
+    toggleTheme();
+    return ["Tema cambiado."];
+  },
+};
+const ALIASES = { help: "ayuda", open: "abrir", cd: "abrir", dir: "ls", whoami: "quien", clear: "limpiar", cls: "limpiar", "odoo-bin": "odoo" };
+
+function print(text, className = "") {
+  $("output").append(element("div", { textContent: text, className }));
+}
+
+const history = [];
+let historyIndex = 0;
+
+function run(input) {
+  const [first, ...rest] = input.split(/\s+/);
+  const name = ALIASES[normalize(first)] ?? normalize(first);
+  history.push(input);
+  historyIndex = history.length;
+  if (name === "limpiar") {
+    $("output").replaceChildren();
+    return;
+  }
+  print(`~/pablo $ ${input}`, "typed");
+  const command = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null;
+  const lines = command ? command(rest.join(" ")) : [`No conozco «${first}». Escribe ayuda para ver los comandos.`];
+  lines.forEach((line) => print(line));
+  $("screen").scrollTo(0, $("screen").scrollHeight);
+}
+
+/* Tema, buscador y vistas en móvil */
+
+function toggleTheme() {
+  const dark = document.documentElement.dataset.theme
+    ? document.documentElement.dataset.theme === "dark"
+    : !matchMedia("(prefers-color-scheme: light)").matches;
+  const theme = dark ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // Sin almacenamiento, el tema solo dura esta visita.
+  }
+}
+
+const ACTIONS = [
+  ...SPACES.map((space) => ({ label: space.title, detail: space.detail, run: () => (location.hash = space.id) })),
+  { label: "Escribirme un correo", detail: EMAIL, run: () => (location.href = `mailto:${EMAIL}`) },
+  { label: "Ver mi GitHub", detail: "PabloRomanCalero", run: () => (location.href = "https://github.com/PabloRomanCalero") },
+  { label: "Cambiar tema", detail: "Claro u oscuro", run: toggleTheme },
+];
+
+function renderPalette() {
+  const query = normalize($("palette-input").value);
+  const found = ACTIONS.filter((action) => normalize(`${action.label} ${action.detail}`).includes(query));
+  $("palette-empty").hidden = found.length > 0;
+  $("palette-list").replaceChildren(
+    ...found.map((action) => {
+      const button = element(
+        "button",
+        { type: "button" },
+        element("span", { textContent: action.label }),
+        element("small", { textContent: action.detail }),
+      );
+      button.addEventListener("click", () => {
+        $("palette").close();
+        action.run();
+      });
+      return element("li", {}, button);
+    }),
+  );
+}
+
+function openPalette() {
+  if ($("palette").open) return;
+  $("palette-input").value = "";
+  renderPalette();
+  $("palette").showModal();
+}
+
+function show(view) {
+  ide.dataset.view = view;
+  document.querySelectorAll("[data-show]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.show === view));
+  });
+}
+
+function toggleMenu(open) {
+  ide.classList.toggle("menu-open", open);
+  $("menu").setAttribute("aria-expanded", String(open));
+}
+
+/* Navegación */
+
+function navigate() {
+  const next = findSpace(location.hash.slice(1)) ?? SPACES[0];
+  toggleMenu(false);
+  if (next === current) return;
+  const first = current === null;
+  current = next;
+  if (!openTabs.includes(next.id)) openTabs.push(next.id);
+  document.title = next.id === "sobre-mi" ? "Pablo Román · Desarrollo en Odoo, móvil y web" : `${next.title} · Pablo Román`;
+  document.querySelectorAll("[data-space]").forEach((link) => {
+    if (link.dataset.space === next.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  renderTabs();
+  $("messages").replaceChildren(conversation(next).box);
+  $("messages").scrollTo(0, 0);
+  renderChips();
+  renderFile();
+  if (!first) show("chat");
+}
+
+$("ask-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = $("ask").value.trim();
+  if (!text) return;
+  $("ask").value = "";
+  reply(text, matchQuestion(text));
+});
+
+$("terminal-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = $("command").value.trim();
+  $("command").value = "";
+  if (input) run(input);
+});
+
+$("command").addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+  event.preventDefault();
+  historyIndex = Math.min(Math.max(historyIndex + (event.key === "ArrowUp" ? -1 : 1), 0), history.length);
+  $("command").value = history[historyIndex] ?? "";
+});
+
+$("palette-input").addEventListener("input", renderPalette);
+$("palette").addEventListener("keydown", (event) => {
+  const buttons = [...$("palette-list").querySelectorAll("button")];
+  const index = buttons.indexOf(document.activeElement);
+  if (event.key === "Enter" && index === -1) {
+    event.preventDefault();
+    buttons[0]?.click();
+  } else if (event.key === "ArrowDown") {
+    event.preventDefault();
+    buttons[Math.min(index + 1, buttons.length - 1)]?.focus();
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    (index > 0 ? buttons[index - 1] : $("palette-input")).focus();
+  }
+});
+$("palette").addEventListener("click", (event) => {
+  if (event.target === $("palette")) $("palette").close();
+});
+
+document.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openPalette();
+  } else if (event.key === "Escape" && ide.classList.contains("menu-open")) {
+    toggleMenu(false);
+    $("menu").focus();
+  }
+});
+
+$("open-palette").addEventListener("click", openPalette);
+$("theme").addEventListener("click", toggleTheme);
+$("menu").addEventListener("click", () => toggleMenu(!ide.classList.contains("menu-open")));
+document.querySelectorAll("[data-show]").forEach((button) => {
+  button.addEventListener("click", () => show(button.dataset.show));
+});
+document.querySelector(".skip-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  $("panel-chat").focus();
+});
+window.addEventListener("hashchange", navigate);
+
+buildSidebar();
+show("chat");
+navigate();
+print("Escribe ayuda para ver los comandos.");
+ide.hidden = false;
