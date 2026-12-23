@@ -59,6 +59,11 @@
   display: none !important;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   background: var(--chrome);
@@ -260,6 +265,7 @@ img.avatar {
 /* Pestañas y cabeceras */
 
 .tabs {
+  position: relative;
   display: flex;
   overflow-x: auto;
   border-bottom: 1px solid var(--line);
@@ -371,6 +377,7 @@ img.avatar {
   border-radius: 0.9rem;
   background: var(--raised);
   overflow-wrap: anywhere;
+  scroll-margin-top: 1rem;
 }
 
 .ask {
@@ -534,6 +541,7 @@ pre code {
 }
 
 .prompt {
+  scroll-margin-bottom: 0.75rem;
   display: flex;
   gap: 0.6rem;
 }
@@ -616,26 +624,34 @@ dialog::backdrop {
   padding: 0.6rem 0.75rem;
 }
 
-/* Pantallas pequeñas: un panel cada vez */
+/* Pantallas pequeñas: un panel cada vez y se desplaza la página entera */
 
 @media (max-width: 62rem) {
   .ide {
-    grid-template: "topbar" auto "workspace" minmax(0, 1fr) "status" auto / minmax(0, 1fr);
+    --bar: 3.25rem;
+    grid-template: "topbar" var(--bar) "workspace" 1fr "status" auto / minmax(0, 1fr);
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .topbar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
     display: flex;
     grid-area: topbar;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.4rem 0.6rem;
+    padding: 0 0.6rem;
+    background: var(--chrome);
   }
 
   .topbar .icon {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .views {
@@ -644,6 +660,7 @@ dialog::backdrop {
   }
 
   .views button {
+    min-height: 2.5rem;
     padding: 0.4rem 0.65rem;
     border-radius: 0.5rem;
     color: var(--muted);
@@ -656,10 +673,12 @@ dialog::backdrop {
   }
 
   .sidebar {
-    display: none;
+    position: fixed;
     z-index: 2;
-    grid-area: workspace;
+    inset: var(--bar) 0 0;
+    display: none;
     background: var(--chrome);
+    overscroll-behavior: contain;
   }
 
   .sidebar .brand,
@@ -672,16 +691,28 @@ dialog::backdrop {
   }
 
   .workspace {
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-    border-left: 0;
+    grid-template: auto 1fr / minmax(0, 1fr);
+    border: 0;
   }
 
   .menu-open .workspace {
     visibility: hidden;
   }
 
+  .tabs {
+    position: sticky;
+    z-index: 1;
+    top: var(--bar);
+  }
+
+  .tab button {
+    min-width: 2.25rem;
+    min-height: 2.5rem;
+    margin-right: 0;
+  }
+
   .side {
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: 1fr;
     border-left: 0;
   }
 
@@ -697,16 +728,109 @@ dialog::backdrop {
     display: none;
   }
 
-  .messages {
+  .chat {
     padding: 1.25rem 1.1rem 0.75rem;
   }
 
+  .messages {
+    flex: none;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .asked {
+    scroll-margin-top: 7rem;
+  }
+
+  /* Las preguntas siguen al texto; solo el campo queda fijo abajo. */
   .ask {
-    padding: 0.5rem 1.1rem 0.75rem;
+    display: contents;
+  }
+
+  .chips {
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .chips:empty {
+    margin-bottom: 0;
+  }
+
+  .chips button {
+    min-height: 2.75rem;
+  }
+
+  .ask .small {
+    margin-bottom: 1.5rem;
+  }
+
+  .composer {
+    position: sticky;
+    bottom: 0.75rem;
+    order: 1;
+    margin: auto 0 0;
+    background: var(--pane);
+    box-shadow: 0 0 0 0.75rem var(--pane), 0 1.5rem 0 0.75rem var(--pane);
+  }
+
+  pre {
+    overflow: visible;
+    font-size: 0.8125rem;
+  }
+
+  pre code {
+    width: auto;
+  }
+
+  .line {
+    position: relative;
+    padding-left: 3rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .line::before {
+    position: absolute;
+    left: 0;
+    margin: 0;
+  }
+
+  .screen {
+    overflow: visible;
+  }
+
+  /* Por debajo de 16px, iOS amplía la página al enfocar el campo. */
+  .prompt input {
+    min-height: 2.75rem;
+    margin-top: -0.6rem;
+    font-size: 1rem;
+  }
+
+  .status {
+    position: relative;
+    gap: 0 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--chrome);
+    padding: 0.25rem 1.1rem;
+  }
+
+  .status a,
+  .status button {
+    padding: 0.6rem 0;
   }
 
   .status span {
     display: none;
+  }
+}
+
+@media (max-width: 62rem) and (max-height: 30rem) {
+  .tabs {
+    position: relative;
+    top: 0;
+  }
+
+  .asked {
+    scroll-margin-top: 4.25rem;
   }
 }
 

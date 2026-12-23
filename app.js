@@ -66,6 +66,8 @@ function renderTabs() {
       return tab;
     }),
   );
+  const active = $("tabs").querySelector("[aria-current]").parentElement;
+  $("tabs").scrollTo(active.offsetLeft - 48, 0);
 }
 
 function closeTab(id) {
@@ -94,7 +96,7 @@ function renderChips() {
       const chip = element("button", { type: "button", textContent: question.ask });
       chip.addEventListener("click", () => {
         reply(question.ask, question);
-        ($("chips").querySelector("button") ?? $("ask")).focus();
+        ($("chips").querySelector("button") ?? $("messages")).focus({ preventScroll: true });
       });
       return chip;
     }),
@@ -110,7 +112,7 @@ function reply(text, question) {
   talk.box.append(asked, element("article", { className: "message", innerHTML: answer }));
   talk.pending = talk.pending.filter((item) => item !== question);
   renderChips();
-  $("messages").scrollTo({ top: asked.offsetTop - 16 });
+  asked.scrollIntoView({ block: "start" });
 }
 
 function matchQuestion(text) {
@@ -229,7 +231,7 @@ function run(input) {
   const command = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null;
   const lines = command ? command(rest.join(" ")) : [`No conozco «${first}». Escribe ayuda para ver los comandos.`];
   lines.forEach((line) => print(line));
-  $("screen").scrollTo(0, $("screen").scrollHeight);
+  $("terminal-form").scrollIntoView({ block: "nearest" });
 }
 
 /* Tema, buscador y vistas en móvil */
@@ -287,6 +289,7 @@ function show(view) {
   document.querySelectorAll("[data-show]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.show === view));
   });
+  window.scrollTo(0, 0);
 }
 
 function toggleMenu(open) {
@@ -329,6 +332,10 @@ $("terminal-form").addEventListener("submit", (event) => {
   const input = $("command").value.trim();
   $("command").value = "";
   if (input) run(input);
+});
+
+$("screen").addEventListener("click", () => {
+  if (getSelection().isCollapsed) $("command").focus({ preventScroll: true });
 });
 
 $("command").addEventListener("keydown", (event) => {
