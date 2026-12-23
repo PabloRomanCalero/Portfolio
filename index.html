@@ -60,12 +60,14 @@
         <div class="messages" id="messages" tabindex="0" role="region" aria-label="Mensajes"></div>
         <div class="ask">
           <div class="chips" id="chips" role="group" aria-label="Preguntas sugeridas"></div>
-          <form id="ask-form" class="composer">
+          <form id="ask-form">
             <label for="ask" class="visually-hidden">Escribe una pregunta</label>
-            <input id="ask" type="text" autocomplete="off" placeholder="Pregúntame algo…" maxlength="200">
-            <button type="submit" class="send" aria-label="Enviar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-            </button>
+            <div class="composer">
+              <input id="ask" type="text" autocomplete="off" placeholder="Pregúntame algo…" maxlength="200">
+              <button type="submit" class="send" aria-label="Enviar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+              </button>
+            </div>
           </form>
           <p class="small">Las respuestas están preparadas de antemano. No hay ninguna IA detrás.</p>
         </div>

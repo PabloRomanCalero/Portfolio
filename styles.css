@@ -729,7 +729,7 @@ dialog::backdrop {
   }
 
   .chat {
-    padding: 1.25rem 1.1rem 0.75rem;
+    padding: 1.25rem 1.1rem 0;
   }
 
   .messages {
@@ -760,16 +760,20 @@ dialog::backdrop {
   }
 
   .ask .small {
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  #ask-form {
+    position: sticky;
+    bottom: 0;
+    order: 1;
+    margin: auto -1.1rem 0;
+    padding: 0.75rem 1.1rem;
+    background: var(--pane);
   }
 
   .composer {
-    position: sticky;
-    bottom: 0.75rem;
-    order: 1;
-    margin: auto 0 0;
-    background: var(--pane);
-    box-shadow: 0 0 0 0.75rem var(--pane), 0 1.5rem 0 0.75rem var(--pane);
+    margin: 0;
   }
 
   pre {
@@ -806,10 +810,8 @@ dialog::backdrop {
   }
 
   .status {
-    position: relative;
     gap: 0 1rem;
     border-top: 1px solid var(--line);
-    background: var(--chrome);
     padding: 0.25rem 1.1rem;
   }
 
