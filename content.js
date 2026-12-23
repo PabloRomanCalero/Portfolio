@@ -83,11 +83,13 @@ export const SPACES = [
     intro: `
       <h1>AC Fluid Automatización S.L.</h1>
       <p>Desarrollo en Odoo, desde el 14 de julio de 2025.</p>
-      <p>Programo módulos a medida para Odoo 17, en Python, para adaptarlo a la forma de trabajar de la empresa:</p>
+      <p>Trabajo con <strong>Odoo 17 Enterprise</strong>. Programo módulos a medida en Python y modifico el código de los que ya existen:</p>
       <ul>
         <li><strong>CRM:</strong> oportunidades, visitas comerciales y presupuestos</li>
         <li><strong>Ventas y compras:</strong> márgenes, costes, y precios y fechas pendientes</li>
         <li><strong>Inventario:</strong> recepciones y entregas</li>
+        <li><strong>Sitio web:</strong> cambios en el módulo web de Odoo</li>
+        <li><strong>Integraciones:</strong> herramientas externas, como Brevo para el correo saliente</li>
       </ul>`,
     questions: [
       {
@@ -96,11 +98,15 @@ export const SPACES = [
         answer: `<p>Sobre todo, que los datos no se contradigan entre departamentos. Por ejemplo, que el margen de una venta tenga en cuenta lo que ha costado de verdad la compra, o que al perder una oportunidad no queden presupuestos abiertos.</p>`,
       },
       {
+        ask: "¿Qué has integrado en Odoo?",
+        words: ["integr", "brevo", "implement", "herramient", "salient", "conect"],
+        answer: `<p>Herramientas externas. Por ejemplo, Brevo como servidor de correo saliente: los correos que manda Odoo salen a través de él.</p>`,
+      },
+      {
         ask: "¿Se puede ver el código?",
         words: ["codigo", "ver", "repositori", "privad"],
         answer: `<p>No, es privado. El código que sí puedes ver está en <a href="#trueq">trueq</a>, <a href="#chicverse">Chicverse</a> y <a href="#beaver-siege">Beaver Siege</a>.</p>`,
       },
-      contact,
     ],
     file: {
       name: "experiencia/ac_fluid.xml",
@@ -114,6 +120,8 @@ export const SPACES = [
         <field name="company_id" ref="ac_fluid"/>
         <field name="date_start">2025-07-14</field>
         <field name="state">open</field>
+        <field name="notes">Odoo 17 Enterprise: CRM, ventas, compras,
+            inventario, sitio web e integraciones</field>
     </record>
 </odoo>`,
     },
@@ -144,7 +152,6 @@ export const SPACES = [
         words: ["supabase", "backend", "base", "datos", "servidor", "chat"],
         answer: `<p>Es todo el backend: guarda los datos en PostgreSQL, gestiona las cuentas, almacena las fotos y envía los mensajes del chat en tiempo real.</p>`,
       },
-      contact,
     ],
     file: {
       name: "proyectos/trueq.dart",
@@ -190,7 +197,6 @@ for (int i = 0; i < preferredCategories.length; i++) {
         words: ["pag", "stripe", "tarjeta", "paypal"],
         answer: `<p>Con tarjeta mediante Stripe, con PayPal o contra reembolso. Todo en modo de prueba, porque es un proyecto académico.</p>`,
       },
-      contact,
     ],
     file: {
       name: "proyectos/chicverse.php",
@@ -236,7 +242,6 @@ class LimpiarDescuentosExpirados extends Command
         words: ["jueg", "jugar", "control", "tecla"],
         answer: `<p>Te mueves con WASD o las flechas y disparas con la barra espaciadora. Para disparar tienes que estar quieto, y ahí está la gracia.</p>`,
       },
-      contact,
     ],
     file: {
       name: "proyectos/beaver_siege.cs",
