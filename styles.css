@@ -159,7 +159,9 @@ footer {
   color: var(--muted);
 }
 
-#tecnologias {
+#proyectos,
+#tecnologias,
+#contacto {
   padding-top: 4rem;
 }
 
