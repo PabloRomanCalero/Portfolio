@@ -624,6 +624,538 @@ dialog::backdrop {
   padding: 0.6rem 0.75rem;
 }
 
+/* Escenas */
+
+.scene {
+  position: relative;
+  max-width: 26rem;
+  margin: 1rem 0 0;
+  padding: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--chrome);
+}
+
+.message .scene ul,
+.scene ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message .scene li {
+  margin: 0;
+}
+
+.scene button {
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--pane);
+  font-size: 0.9375rem;
+}
+
+.scene button:hover {
+  border-color: var(--accent);
+}
+
+.scene .replay {
+  display: none;
+  min-height: 2rem;
+  margin: 0.75rem 0 0 auto;
+  padding: 0.2rem 0.7rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.scene .controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.scene-stack ul {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.scene-stack li {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 0.4rem;
+  background: var(--pane);
+  font: 0.875rem/1.5 var(--mono);
+}
+
+.scene-flow ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.scene-flow li {
+  position: relative;
+}
+
+.scene-flow li + li::before {
+  position: absolute;
+  top: 1.4rem;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  content: "";
+  transform-origin: left;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: 0 auto 0.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.parcel {
+  position: absolute;
+  top: 2rem;
+  left: calc(1rem + (100% - 2rem) / 8);
+  width: calc((100% - 2rem) * 0.75);
+  opacity: 0;
+}
+
+.parcel::before {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: -0.4rem;
+  border-radius: 0.2rem;
+  background: var(--t-string);
+  content: "";
+}
+
+.deck {
+  display: grid;
+  place-items: center;
+  height: 11.5rem;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  width: 8.25rem;
+  height: 10rem;
+  border-radius: 0.9rem;
+  background: #2f7d5b;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.card-1 {
+  background: #2f5f9e;
+}
+
+.card-2 {
+  background: #7a4390;
+}
+
+.card-3 {
+  background: #9a5316;
+}
+
+.card svg {
+  width: 4.5rem;
+  stroke-width: 1.4;
+}
+
+.card:first-child {
+  z-index: 2;
+  cursor: grab;
+}
+
+.card:nth-child(2) {
+  z-index: 1;
+  transform: translateY(0.35rem) rotate(5deg) scale(0.96);
+}
+
+.card:nth-child(n + 3) {
+  transform: rotate(-5deg) scale(0.94);
+}
+
+.stamp {
+  position: absolute;
+  top: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.3rem;
+  background: #fff;
+  color: #14583a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  opacity: 0;
+}
+
+.stamp.no {
+  color: #9c2433;
+}
+
+.scene-swipe figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.scene-likes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.post {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 6.5rem;
+  height: 8rem;
+  border-radius: 0.6rem;
+  background: #7a4390;
+  color: #fff;
+}
+
+.post svg {
+  width: 4.25rem;
+  stroke-width: 1.4;
+}
+
+.likes-side {
+  flex: 1;
+  min-width: 0;
+}
+
+.like {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.like svg {
+  fill: #ff6b7a;
+  stroke: none;
+}
+
+.like b {
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  height: 0.5rem;
+  margin: 0.8rem 0 0.6rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--raised);
+}
+
+.meter i {
+  display: block;
+  height: 100%;
+  background: #ff6b7a;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.ticket {
+  min-height: 2.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ticket.won {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.float {
+  position: absolute;
+  top: 4.5rem;
+  left: 9.5rem;
+  color: #ff6b7a;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-game {
+  padding: 0;
+}
+
+.scene-game canvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+  outline-offset: -3px;
+  touch-action: manipulation;
+}
+
+.scene-game .controls {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  padding: 0.75rem;
+}
+
+.scene-game .start {
+  flex: none;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.dots {
+  display: flex;
+  gap: 0.35rem;
+  height: 1.5rem;
+  align-items: center;
+}
+
+.dots i {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+/* Movimiento: todo parte del estado final, así nada queda oculto si no se anima */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .message > * {
+    animation: rise 0.45s ease-out backwards;
+  }
+
+  .message > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .message > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .message > :nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  .asked {
+    animation: pop 0.3s ease-out backwards;
+    transform-origin: right bottom;
+  }
+
+  .chips button {
+    transition: transform 0.15s, border-color 0.15s;
+  }
+
+  .chips button:active,
+  .send:active,
+  .scene button:active {
+    transform: scale(0.95);
+  }
+
+  .line {
+    animation: line-in 0.3s ease-out backwards;
+    animation-delay: calc(var(--i) * 25ms);
+  }
+
+  .tab.new {
+    animation: tab-in 0.3s ease-out backwards;
+  }
+
+  .avatar {
+    transition: transform 0.2s;
+  }
+
+  a:hover > .avatar {
+    transform: scale(1.12) rotate(-6deg);
+  }
+
+  dialog[open] {
+    animation: rise 0.2s ease-out;
+  }
+
+  .dots i {
+    animation: dot 0.6s ease-in-out infinite alternate;
+  }
+
+  .dots i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .dots i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  .scene .replay {
+    display: block;
+  }
+
+  .scene-stack.play li {
+    animation: fall 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+    animation-delay: calc(0.3s + var(--i) * 0.11s);
+  }
+
+  .scene-flow.play .step {
+    animation: step-on 0.5s ease-out backwards;
+    animation-delay: calc(0.4s + var(--i) * 1s);
+  }
+
+  .scene-flow.play li + li::before {
+    animation: grow 0.7s ease-in-out backwards;
+    animation-delay: calc(var(--i) * 1s - 0.3s);
+  }
+
+  .scene-flow.play .parcel {
+    animation: travel 3.7s 0.4s ease-in-out;
+  }
+
+  .scene-swipe.play .card:first-child {
+    animation: hint 1.6s 0.8s ease-in-out;
+  }
+
+  .card:not(:first-child) {
+    transition: transform 0.3s;
+  }
+
+  .meter i {
+    transition: transform 0.35s ease-out;
+  }
+
+  .ticket.won {
+    animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .like:active svg {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.6rem);
+  }
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateX(-1rem);
+  }
+}
+
+@keyframes dot {
+  to {
+    opacity: 0.35;
+    transform: translateY(-0.3rem);
+  }
+}
+
+@keyframes fall {
+  from {
+    opacity: 0;
+    transform: translateY(-9rem) rotate(-12deg);
+  }
+}
+
+@keyframes step-on {
+  from {
+    background: var(--raised);
+    color: var(--muted);
+    transform: scale(0.8);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes travel {
+  0%,
+  8% {
+    opacity: 1;
+    transform: none;
+  }
+
+  27%,
+  35% {
+    transform: translateX(33.33%);
+  }
+
+  54%,
+  62% {
+    transform: translateX(66.66%);
+  }
+
+  81%,
+  90% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes hint {
+  30% {
+    transform: translateX(2.5rem) rotate(9deg);
+  }
+
+  70% {
+    transform: translateX(-2.5rem) rotate(-9deg);
+  }
+}
+
 /* Pantallas pequeñas: un panel cada vez y se desplaza la página entera */
 
 @media (max-width: 62rem) {
@@ -718,6 +1250,14 @@ dialog::backdrop {
 
   .terminal {
     border-top: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chat,
+    .code,
+    .terminal {
+      animation: rise 0.25s ease-out;
+    }
   }
 
   [data-view="chat"] .side,

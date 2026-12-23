@@ -1,10 +1,12 @@
 import { EMAIL, SPACES } from "./content.js";
+import { SCENES, canMove } from "./scenes.js";
 
 const $ = (id) => document.getElementById(id);
 const ide = $("ide");
 const conversations = new Map();
 const openTabs = ["sobre-mi"];
 let current = null;
+let newTab = null;
 
 function element(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -56,6 +58,7 @@ function renderTabs() {
       const space = findSpace(id);
       const link = element("a", { href: `#${id}`, textContent: space.title });
       const tab = element("div", { className: "tab" }, link);
+      if (id === newTab) tab.classList.add("new");
       if (id === current.id) link.setAttribute("aria-current", "page");
       if (openTabs.length > 1) {
         const close = element("button", { type: "button", textContent: "×" });
@@ -66,6 +69,7 @@ function renderTabs() {
       return tab;
     }),
   );
+  newTab = null;
   const active = $("tabs").querySelector("[aria-current]").parentElement;
   $("tabs").scrollTo(active.offsetLeft - 48, 0);
 }
@@ -84,8 +88,11 @@ function conversation(space) {
   if (!conversations.has(space.id)) {
     const box = element("div", { className: "conversation" });
     box.setAttribute("role", "log");
-    box.append(element("article", { className: "message", innerHTML: space.intro }));
-    conversations.set(space.id, { box, pending: [...space.questions] });
+    const intro = element("article", { className: "message", innerHTML: space.intro });
+    const scene = SCENES[space.id]();
+    intro.querySelector("h1").after(scene.node);
+    box.append(intro);
+    conversations.set(space.id, { box, scene, pending: [...space.questions] });
   }
   return conversations.get(space.id);
 }
@@ -109,7 +116,19 @@ function reply(text, question) {
     ? question.answer
     : `<p>Para eso no tengo respuesta preparada. Escríbeme a <a href="mailto:${EMAIL}">${EMAIL}</a> y te contesto yo.</p>`;
   const asked = element("p", { className: "asked", textContent: text });
-  talk.box.append(asked, element("article", { className: "message", innerHTML: answer }));
+  const message = element("article", { className: "message", innerHTML: answer });
+  talk.box.append(asked);
+  if (canMove()) {
+    const dots = element("p", { className: "dots" }, element("i"), element("i"), element("i"));
+    dots.setAttribute("aria-hidden", "true");
+    talk.box.append(dots);
+    setTimeout(() => {
+      dots.replaceWith(message);
+      if (asked.isConnected) asked.scrollIntoView({ block: "start", behavior: "smooth" });
+    }, 600);
+  } else {
+    talk.box.append(message);
+  }
   talk.pending = talk.pending.filter((item) => item !== question);
   renderChips();
   asked.scrollIntoView({ block: "start" });
@@ -165,7 +184,11 @@ function renderFile() {
   $("file-link").hidden = !link;
   if (link) $("file-link").href = link;
   $("file").replaceChildren(
-    element("code", {}, ...source.split("\n").map((line) => highlight(line, tokenPattern(lang)))),
+    element("code", {}, ...source.split("\n").map((line, i) => {
+      const row = highlight(line, tokenPattern(lang));
+      row.style.setProperty("--i", i);
+      return row;
+    })),
   );
   $("file").scrollTo(0, 0);
 }
@@ -218,7 +241,40 @@ function print(text, className = "") {
 const history = [];
 let historyIndex = 0;
 
+// La primera vez que se ve la terminal, instala el módulo sola.
+let boot = null;
+
+function finishBoot() {
+  if (!boot) return;
+  clearInterval(boot.timer);
+  boot.line.textContent = boot.command;
+  boot.rest.forEach((line) => print(line));
+  $("output").removeAttribute("aria-live");
+  boot = null;
+}
+
+function startBoot() {
+  if ($("output").childElementCount || $("screen").offsetParent === null) return;
+  const hint = "Escribe ayuda para ver los comandos.";
+  if (!canMove()) {
+    print(hint);
+    return;
+  }
+  $("output").setAttribute("aria-live", "off");
+  print("", "typed");
+  const command = "~/pablo $ odoo -i pablo";
+  boot = { command, line: $("output").lastChild, rest: [...COMMANDS.odoo(), hint] };
+  let step = "~/pablo $ ".length;
+  boot.timer = setInterval(() => {
+    step += 1;
+    boot.line.textContent = command.slice(0, step);
+    if (step > command.length && (step - command.length) % 6 === 0) print(boot.rest.shift());
+    if (!boot.rest.length) finishBoot();
+  }, 70);
+}
+
 function run(input) {
+  finishBoot();
   const [first, ...rest] = input.split(/\s+/);
   const name = ALIASES[normalize(first)] ?? normalize(first);
   history.push(input);
@@ -237,16 +293,35 @@ function run(input) {
 /* Tema, buscador y vistas en móvil */
 
 function toggleTheme() {
-  const dark = document.documentElement.dataset.theme
-    ? document.documentElement.dataset.theme === "dark"
-    : !matchMedia("(prefers-color-scheme: light)").matches;
-  const theme = dark ? "light" : "dark";
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem("theme", theme);
-  } catch {
-    // Sin almacenamiento, el tema solo dura esta visita.
+  const root = document.documentElement;
+  const change = () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : !matchMedia("(prefers-color-scheme: light)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try {
+      localStorage.setItem("theme", root.dataset.theme);
+    } catch {
+      // Sin almacenamiento, el tema solo dura esta visita.
+    }
+  };
+  if (!document.startViewTransition || !canMove()) {
+    change();
+    return;
   }
+  // El tema nuevo se abre en círculo desde el botón.
+  const box = $("theme").getBoundingClientRect();
+  const x = box.x + box.width / 2;
+  const y = Math.min(box.y, innerHeight);
+  document
+    .startViewTransition(change)
+    .ready.then(() =>
+      root.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+      ),
+    )
+    .catch(() => {});
 }
 
 const ACTIONS = [
@@ -290,6 +365,7 @@ function show(view) {
     button.setAttribute("aria-pressed", String(button.dataset.show === view));
   });
   window.scrollTo(0, 0);
+  startBoot();
 }
 
 function toggleMenu(open) {
@@ -305,7 +381,10 @@ function navigate() {
   if (next === current) return;
   const first = current === null;
   current = next;
-  if (!openTabs.includes(next.id)) openTabs.push(next.id);
+  if (!openTabs.includes(next.id)) {
+    openTabs.push(next.id);
+    if (!first) newTab = next.id;
+  }
   document.title = next.id === "sobre-mi" ? "Pablo Román · Desarrollo en Odoo, móvil y web" : `${next.title} · Pablo Román`;
   document.querySelectorAll("[data-space]").forEach((link) => {
     if (link.dataset.space === next.id) link.setAttribute("aria-current", "page");
@@ -317,6 +396,7 @@ function navigate() {
   renderChips();
   renderFile();
   if (!first) show("chat");
+  conversation(next).scene.play();
 }
 
 $("ask-form").addEventListener("submit", (event) => {
@@ -387,7 +467,6 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
 window.addEventListener("hashchange", navigate);
 
 buildSidebar();
+ide.hidden = false;
 show("chat");
 navigate();
-print("Escribe ayuda para ver los comandos.");
-ide.hidden = false;
