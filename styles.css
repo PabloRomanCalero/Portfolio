@@ -742,7 +742,7 @@ dialog::backdrop {
     scroll-margin-top: 7rem;
   }
 
-  /* Las preguntas siguen al texto; solo el campo queda fijo abajo. */
+  /* Las preguntas y el campo siguen al texto: nada queda fijo abajo. */
   .ask {
     display: contents;
   }
@@ -764,12 +764,9 @@ dialog::backdrop {
   }
 
   #ask-form {
-    position: sticky;
-    bottom: 0;
     order: 1;
-    margin: auto -1.1rem 0;
-    padding: 0.75rem 1.1rem;
-    background: var(--pane);
+    margin-top: auto;
+    padding: 0.75rem 0;
   }
 
   .composer {
