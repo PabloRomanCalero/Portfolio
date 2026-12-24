@@ -706,6 +706,37 @@ dialog::backdrop {
   position: relative;
 }
 
+.scene-flow li button {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+}
+
+.scene-flow [aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.scene-flow [aria-pressed="true"] .step {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.note {
+  min-height: 3em;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.note span {
+  display: block;
+}
+
 .scene-flow li + li::before {
   position: absolute;
   top: 1.4rem;
@@ -1016,16 +1047,20 @@ dialog::backdrop {
 
   .scene-flow.play .step {
     animation: step-on 0.5s ease-out backwards;
-    animation-delay: calc(0.4s + var(--i) * 1s);
+    animation-delay: calc(0.4s + var(--i) * 1.5s);
   }
 
   .scene-flow.play li + li::before {
     animation: grow 0.7s ease-in-out backwards;
-    animation-delay: calc(var(--i) * 1s - 0.3s);
+    animation-delay: calc(var(--i) * 1.5s - 0.3s);
   }
 
   .scene-flow.play .parcel {
-    animation: travel 3.7s 0.4s ease-in-out;
+    animation: travel 5.5s 0.4s ease-in-out;
+  }
+
+  .note span {
+    animation: rise 0.3s ease-out;
   }
 
   .scene-swipe.play .card:first-child {

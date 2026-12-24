@@ -18,10 +18,10 @@ export const SPACES = [
     badge: "PR",
     intro: `
       <h1>Hola, soy Pablo</h1>
-      <p>Desarrollo módulos a medida para Odoo con Python en <a href="#ac-fluid">AC Fluid Automatización</a>, en Valencia. También hago aplicaciones móviles y web, de la interfaz a la base de datos.</p>
+      <p>Desarrollo módulos a medida para Odoo con Python en <a href="#odoo">AC Fluid Automatización</a>, en Valencia. También hago aplicaciones móviles y web, de la interfaz a la base de datos.</p>
       <p>Esto se recorre como un IDE. Cada espacio tiene una conversación y un archivo:</p>
       <ul>
-        <li><a href="#ac-fluid">Odoo</a>: experiencia modificando flujos de módulos como CRM, ventas, compras, inventario y sitio web</li>
+        <li><a href="#odoo">Odoo</a>: experiencia modificando flujos de módulos como CRM, ventas, compras, inventario y sitio web</li>
         <li><a href="#trueq">trueq</a>: app para intercambiar productos</li>
         <li><a href="#chicverse">Chicverse</a>: tienda de moda y red social</li>
         <li><a href="#beaver-siege">Beaver Siege</a>: juego 2D</li>
@@ -64,7 +64,7 @@ export const SPACES = [
         "git", "linux",
     ],
     "data": [
-        "experiencia/ac_fluid.xml",
+        "experiencia/odoo.xml",
         "proyectos/trueq.dart",
         "proyectos/chicverse.php",
         "proyectos/beaver_siege.cs",
@@ -75,21 +75,21 @@ export const SPACES = [
     },
   },
   {
-    id: "ac-fluid",
+    id: "odoo",
     group: "Yo",
-    title: "AC Fluid",
-    detail: "Desarrollo en Odoo",
-    badge: "AC",
+    title: "Odoo",
+    detail: "Mi trabajo en AC Fluid",
+    badge: "Od",
     intro: `
-      <h1>AC Fluid Automatización S.L.</h1>
-      <p>Desarrollo en Odoo, desde el 14 de julio de 2025.</p>
-      <p>Trabajo con <strong>Odoo 17 Enterprise</strong>. Programo módulos a medida en Python y modifico el código de los que ya existen:</p>
+      <h1>Odoo</h1>
+      <p>Es mi trabajo en <strong>AC Fluid Automatización S.L.</strong> desde el 14 de julio de 2025. Con Odoo 17 Enterprise, programo módulos propios en Python y modifico los flujos de los que ya existen:</p>
       <ul>
-        <li><strong>CRM:</strong> oportunidades, visitas comerciales y presupuestos</li>
-        <li><strong>Ventas y compras:</strong> márgenes, costes, y precios y fechas pendientes</li>
-        <li><strong>Inventario:</strong> recepciones y entregas</li>
-        <li><strong>Sitio web:</strong> cambios en el módulo web de Odoo</li>
-        <li><strong>Integraciones:</strong> herramientas externas, como Brevo para el correo saliente</li>
+        <li><strong>CRM:</strong> visitas comerciales, oportunidades enlazadas con sus presupuestos y segmentación de clientes</li>
+        <li><strong>Ventas:</strong> márgenes, avisos de precios y fechas pendientes, y diseño de los presupuestos en PDF</li>
+        <li><strong>Compras:</strong> solicitudes creadas desde la venta y costes de proveedor</li>
+        <li><strong>Inventario:</strong> preparación de pedidos, albaranes y etiquetas de envío</li>
+        <li><strong>Sitio web:</strong> portal donde el cliente consulta y confirma sus presupuestos</li>
+        <li><strong>Integraciones:</strong> Brevo, transportista e impresoras</li>
       </ul>`,
     questions: [
       {
@@ -98,9 +98,25 @@ export const SPACES = [
         answer: `<p>Sobre todo, que los datos no se contradigan entre departamentos. Por ejemplo, que el margen de una venta tenga en cuenta lo que ha costado de verdad la compra, o que al perder una oportunidad no queden presupuestos abiertos.</p>`,
       },
       {
-        ask: "¿Qué has integrado en Odoo?",
-        words: ["integr", "brevo", "implement", "herramient", "salient", "conect"],
-        answer: `<p>Herramientas externas. Por ejemplo, Brevo como servidor de correo saliente: los correos que manda Odoo salen a través de él.</p>`,
+        ask: "¿Qué has automatizado?",
+        words: ["automat", "aviso", "tarea", "imprim", "etiquet"],
+        answer: `
+          <ul>
+            <li>Recordatorios de presupuestos que el cliente aún no ha visto</li>
+            <li>Impresión de albaranes y etiquetas de envío</li>
+            <li>Comprobación diaria de las fechas de entrega</li>
+            <li>Actividades de seguimiento al crear una oportunidad</li>
+          </ul>`,
+      },
+      {
+        ask: "¿Qué has integrado?",
+        words: ["integr", "brevo", "implement", "herramient", "salient", "conect", "transport"],
+        answer: `
+          <ul>
+            <li><strong>Brevo</strong> como servidor de correo saliente</li>
+            <li>El <strong>transportista</strong>, para generar las etiquetas de envío</li>
+            <li>Las <strong>impresoras</strong>, para imprimir desde Odoo sin descargar archivos</li>
+          </ul>`,
       },
       {
         ask: "¿Se puede ver el código?",
@@ -109,7 +125,7 @@ export const SPACES = [
       },
     ],
     file: {
-      name: "experiencia/ac_fluid.xml",
+      name: "experiencia/odoo.xml",
       lang: "xml",
       source: `<?xml version="1.0" encoding="utf-8"?>
 <odoo>

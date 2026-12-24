@@ -43,24 +43,55 @@ function stack() {
   return replayable(scene("stack", `<ul aria-label="Tecnologías">${tiles}</ul>${REPLAY}`));
 }
 
-/* AC Fluid: una venta recorre Odoo */
+/* Odoo: una venta recorre los módulos y cada paso cuenta qué he hecho ahí */
 
 function flow() {
   const steps = [
-    ["Oportunidad", '<path d="M4 5h16v11H11l-4 4v-4H4z"/>'],
-    ["Presupuesto", '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'],
-    ["Pedido", '<path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/>'],
-    ["Entrega", '<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01"/>'],
+    ["Oportunidad", '<path d="M4 5h16v11H11l-4 4v-4H4z"/>', "Nace de una visita comercial y crea sola su actividad de seguimiento."],
+    ["Presupuesto", '<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>', "Si el cliente no lo ha visto, sale un recordatorio automático."],
+    ["Pedido", '<path d="M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01"/>', "El margen se calcula con lo que ha costado de verdad la compra."],
+    ["Entrega", '<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8M6 20h.01M18 20h.01"/>', "El albarán y la etiqueta de envío se imprimen solos."],
   ];
   const items = steps
     .map(
       ([name, icon], i) =>
-        `<li style="--i:${i}"><span class="step"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span>${name}</li>`,
+        `<li style="--i:${i}"><button type="button"><span class="step"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg></span>${name}</button></li>`,
     )
     .join("");
-  return replayable(
-    scene("flow", `<ol aria-label="Recorrido de una venta">${items}</ol><span class="parcel" aria-hidden="true"></span>${REPLAY}`),
+  const node = scene(
+    "flow",
+    `<ol aria-label="Recorrido de una venta">${items}</ol><span class="parcel" aria-hidden="true"></span><p class="note"></p>${REPLAY}`,
   );
+  const buttons = [...node.querySelectorAll("li button")];
+  const note = node.querySelector(".note");
+  let timers = [];
+
+  function select(index) {
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    const text = document.createElement("span");
+    text.textContent = steps[index][2];
+    note.replaceChildren(text);
+  }
+
+  function play() {
+    timers.forEach(clearTimeout);
+    note.removeAttribute("aria-live");
+    select(0);
+    if (!canMove()) return;
+    restart(node);
+    timers = [1, 2, 3].map((i) => setTimeout(select, 400 + i * 1500, i));
+  }
+
+  buttons.forEach((button, i) =>
+    button.addEventListener("click", () => {
+      timers.forEach(clearTimeout);
+      node.classList.remove("play");
+      note.setAttribute("aria-live", "polite");
+      select(i);
+    }),
+  );
+  node.querySelector(".replay").addEventListener("click", play);
+  return { node, play };
 }
 
 /* trueq: tarjetas que se deslizan */
@@ -366,4 +397,4 @@ function game() {
   return { node, play: () => canMove() && run("demo") };
 }
 
-export const SCENES = { "sobre-mi": stack, "ac-fluid": flow, trueq: swipe, chicverse: likes, "beaver-siege": game };
+export const SCENES = { "sobre-mi": stack, odoo: flow, trueq: swipe, chicverse: likes, "beaver-siege": game };

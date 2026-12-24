@@ -1,5 +1,5 @@
-import { EMAIL, SPACES } from "./content.js?v=8";
-import { SCENES, canMove } from "./scenes.js?v=7";
+import { EMAIL, SPACES } from "./content.js?v=9";
+import { SCENES, canMove } from "./scenes.js?v=9";
 
 const $ = (id) => document.getElementById(id);
 const ide = $("ide");
@@ -17,7 +17,8 @@ function element(tag, props = {}, ...children) {
 const normalize = (text) =>
   text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
-const findSpace = (id) => SPACES.find((space) => space.id === id);
+// El espacio de Odoo se llamaba ac-fluid: los enlaces antiguos siguen funcionando.
+const findSpace = (id) => SPACES.find((space) => space.id === (id === "ac-fluid" ? "odoo" : id));
 
 /* Barra lateral y pestañas */
 
@@ -210,7 +211,7 @@ const COMMANDS = {
   ],
   abrir: (target) => {
     const wanted = normalize(target).replace(/\s+/g, "-");
-    const space = SPACES.find((item) => item.id === wanted);
+    const space = findSpace(wanted);
     if (!space) return [`Espacios: ${SPACES.map((item) => item.id).join(", ")}`];
     location.hash = space.id;
     return [`Abriendo ${space.title}…`];
