@@ -142,7 +142,7 @@ button {
 
 .ide {
   display: grid;
-  grid-template: "sidebar workspace" minmax(0, 1fr) "status status" auto / 16.5rem minmax(0, 1fr);
+  grid-template: "sidebar workspace" minmax(0, 1fr) "status status" auto / clamp(11rem, var(--sidebar, 16.5rem), 26rem) minmax(0, 1fr);
   height: 100vh;
   height: 100dvh;
 }
@@ -158,9 +158,10 @@ button {
 }
 
 .workspace {
+  position: relative;
   display: grid;
   grid-area: workspace;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template: auto minmax(0, 1fr) / clamp(22rem, var(--chat, 48.8%), 100% - 16rem) minmax(0, 1fr);
   border: solid var(--line);
   border-width: 0 0 1px 1px;
   background: var(--pane);
@@ -171,9 +172,57 @@ button {
 }
 
 .side {
+  position: relative;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 15rem;
+  grid-template-rows: minmax(0, 1fr) clamp(6rem, var(--terminal, 15rem), 100% - 8rem);
   border-left: 1px solid var(--line);
+}
+
+/* Separadores: zona ancha para agarrarlos, línea fina a la vista */
+
+.splitter {
+  --grip: 5px;
+  position: absolute;
+  z-index: 1;
+  outline: none;
+  touch-action: none;
+}
+
+.splitter[aria-orientation="vertical"] {
+  inset: 0 auto 0 calc(-1 * var(--grip));
+  width: calc(2 * var(--grip));
+  cursor: col-resize;
+}
+
+.splitter[aria-orientation="horizontal"] {
+  inset: calc(-1 * var(--grip)) 0 auto;
+  height: calc(2 * var(--grip));
+  cursor: row-resize;
+}
+
+.splitter::before {
+  position: absolute;
+  inset: 0 calc(var(--grip) - 2px);
+  background: var(--accent);
+  content: "";
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.splitter[aria-orientation="horizontal"]::before {
+  inset: calc(var(--grip) - 2px) 0;
+}
+
+.splitter:hover::before,
+.splitter:focus-visible::before,
+.splitter.dragging::before {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .splitter {
+    --grip: 12px;
+  }
 }
 
 /* Barra lateral */
@@ -465,6 +514,7 @@ svg {
 }
 
 .terminal {
+  position: relative;
   border-top: 1px solid var(--line);
 }
 
@@ -1276,6 +1326,7 @@ dialog::backdrop {
     overscroll-behavior: contain;
   }
 
+  .splitter,
   .sidebar .brand,
   .sidebar kbd {
     display: none;

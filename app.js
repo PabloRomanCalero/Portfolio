@@ -291,6 +291,94 @@ function run(input) {
   $("terminal-form").scrollIntoView({ block: "nearest" });
 }
 
+/* Paneles redimensionables. Los límites están en styles.css, con clamp(). */
+
+const SPLITTERS = [
+  { id: "split-sidebar", name: "--sidebar", panel: "sidebar", box: "ide", unit: "px" },
+  { id: "split-chat", name: "--chat", panel: "panel-chat", box: "workspace", unit: "%" },
+  { id: "split-terminal", name: "--terminal", panel: "terminal", box: "side", unit: "%", vertical: true },
+];
+
+function panelSize({ panel, box, vertical }) {
+  const side = vertical ? "height" : "width";
+  return { size: $(panel).getBoundingClientRect()[side], total: $(box).getBoundingClientRect()[side] };
+}
+
+function describeSplitters() {
+  for (const splitter of SPLITTERS) {
+    const { size, total } = panelSize(splitter);
+    if (total) $(splitter.id).setAttribute("aria-valuenow", Math.round((size / total) * 100));
+  }
+}
+
+function resizePanel(splitter, pixels) {
+  const { total } = panelSize(splitter);
+  const write = (value) =>
+    ide.style.setProperty(splitter.name, splitter.unit === "%" ? `${(value / total) * 100}%` : `${value}px`);
+  write(Math.min(Math.max(pixels, 0), total));
+  // Se guarda el tamaño real, ya limitado por el CSS.
+  write(panelSize(splitter).size);
+  describeSplitters();
+}
+
+function savePanels() {
+  try {
+    localStorage.setItem("panels", JSON.stringify(SPLITTERS.map(({ name }) => ide.style.getPropertyValue(name))));
+  } catch {
+    // Sin almacenamiento, los tamaños solo duran esta visita.
+  }
+}
+
+function resetPanels(splitters = SPLITTERS) {
+  splitters.forEach(({ name }) => ide.style.removeProperty(name));
+  describeSplitters();
+  savePanels();
+}
+
+function setupSplitters() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("panels")) ?? [];
+    SPLITTERS.forEach(({ name, unit }, i) => {
+      if (parseFloat(saved[i]) > 0) ide.style.setProperty(name, `${parseFloat(saved[i])}${unit}`);
+    });
+  } catch {
+    // Si lo guardado no se puede leer, se usan los tamaños de siempre.
+  }
+  for (const splitter of SPLITTERS) {
+    const handle = $(splitter.id);
+    const stop = () => {
+      if (!handle.classList.contains("dragging")) return;
+      handle.classList.remove("dragging");
+      savePanels();
+    };
+    handle.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+      handle.classList.add("dragging");
+    });
+    handle.addEventListener("pointermove", (event) => {
+      if (!handle.classList.contains("dragging")) return;
+      const box = $(splitter.box).getBoundingClientRect();
+      resizePanel(splitter, splitter.vertical ? box.bottom - event.clientY : event.clientX - box.left);
+    });
+    handle.addEventListener("lostpointercapture", stop);
+    handle.addEventListener("dblclick", () => resetPanels([splitter]));
+    handle.addEventListener("keydown", (event) => {
+      const { size, total } = panelSize(splitter);
+      const [less, more] = splitter.vertical ? ["ArrowDown", "ArrowUp"] : ["ArrowLeft", "ArrowRight"];
+      const target = { [less]: size - 24, [more]: size + 24, Home: 0, End: total }[event.key];
+      if (event.key === "Enter") resetPanels([splitter]);
+      else if (target !== undefined) resizePanel(splitter, target);
+      else return;
+      event.preventDefault();
+      savePanels();
+    });
+  }
+  describeSplitters();
+  window.addEventListener("resize", describeSplitters);
+}
+
 /* Tema, buscador y vistas en móvil */
 
 function toggleTheme() {
@@ -330,6 +418,7 @@ const ACTIONS = [
   { label: "Escribirme un correo", detail: EMAIL, run: () => (location.href = `mailto:${EMAIL}`) },
   { label: "Ver mi GitHub", detail: "PabloRomanCalero", run: () => (location.href = "https://github.com/PabloRomanCalero") },
   { label: "Cambiar tema", detail: "Claro u oscuro", run: toggleTheme },
+  { label: "Restablecer paneles", detail: "Tamaño original", run: () => resetPanels() },
 ];
 
 function renderPalette() {
@@ -469,5 +558,6 @@ window.addEventListener("hashchange", navigate);
 
 buildSidebar();
 ide.hidden = false;
+setupSplitters();
 show("chat");
 navigate();
