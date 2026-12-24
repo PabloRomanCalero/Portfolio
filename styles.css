@@ -737,8 +737,11 @@ dialog::backdrop {
   display: block;
 }
 
-.scene-flow li + li::before {
+/* La línea gris queda debajo; la de color se rellena encima. */
+.scene-flow li + li::before,
+.scene-flow li + li::after {
   position: absolute;
+  z-index: -2;
   top: 1.4rem;
   right: 50%;
   width: 100%;
@@ -746,6 +749,11 @@ dialog::backdrop {
   background: var(--accent);
   content: "";
   transform-origin: left;
+}
+
+.scene-flow li + li::after {
+  z-index: -3;
+  background: var(--line);
 }
 
 .step {
@@ -760,9 +768,20 @@ dialog::backdrop {
   color: var(--on-accent);
 }
 
+.step::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+}
+
+/* Punto de luz: pasa por detrás de los iconos. */
 .parcel {
   position: absolute;
-  top: 2rem;
+  z-index: -1;
+  top: calc(2.4rem + 1px);
   left: calc(1rem + (100% - 2rem) / 8);
   width: calc((100% - 2rem) * 0.75);
   opacity: 0;
@@ -770,11 +789,12 @@ dialog::backdrop {
 
 .parcel::before {
   display: block;
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-left: -0.4rem;
-  border-radius: 0.2rem;
-  background: var(--t-string);
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: -0.3rem 0 0 -0.3rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0.4rem 0.15rem var(--accent), 0 0 1.1rem 0.3rem var(--accent);
   content: "";
 }
 
@@ -1046,13 +1066,18 @@ dialog::backdrop {
   }
 
   .scene-flow.play .step {
-    animation: step-on 0.5s ease-out backwards;
-    animation-delay: calc(0.4s + var(--i) * 1.5s);
+    animation: step-on 0.55s ease-out backwards;
+    animation-delay: calc(0.4s + var(--i) * 1.485s);
+  }
+
+  .scene-flow.play .step::after {
+    animation: ripple 0.9s ease-out;
+    animation-delay: calc(0.5s + var(--i) * 1.485s);
   }
 
   .scene-flow.play li + li::before {
-    animation: grow 0.7s ease-in-out backwards;
-    animation-delay: calc(var(--i) * 1.5s - 0.3s);
+    animation: grow 1.045s ease-in-out backwards;
+    animation-delay: calc(var(--i) * 1.485s - 0.645s);
   }
 
   .scene-flow.play .parcel {
@@ -1135,6 +1160,17 @@ dialog::backdrop {
 
   50% {
     transform: scale(1.15);
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1.9);
   }
 }
 
