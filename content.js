@@ -18,7 +18,7 @@ export const SPACES = [
     badge: "PR",
     intro: `
       <h1>Hola, soy Pablo</h1>
-      <p>Desarrollo módulos a medida para Odoo con Python en <a href="#odoo">AC Fluid Automatización</a>, en Valencia. También hago aplicaciones móviles y web, de la interfaz a la base de datos.</p>
+      <p>Desarrollo módulos a medida para <a href="#odoo">Odoo</a> con Python, en Valencia. También hago aplicaciones móviles y web, de la interfaz a la base de datos.</p>
       <p>Esto se recorre como un IDE. Cada espacio tiene una conversación y un archivo:</p>
       <ul>
         <li><a href="#odoo">Odoo</a>: experiencia modificando flujos de módulos como CRM, ventas, compras, inventario y sitio web</li>
@@ -78,7 +78,7 @@ export const SPACES = [
     id: "odoo",
     group: "Yo",
     title: "Odoo",
-    detail: "Mi trabajo en AC Fluid",
+    detail: "Mi experiencia",
     badge: "Od",
     intro: `
       <h1>Odoo</h1>

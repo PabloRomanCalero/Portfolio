@@ -1,4 +1,4 @@
-import { EMAIL, SPACES } from "./content.js?v=9";
+import { EMAIL, SPACES } from "./content.js?v=12";
 import { SCENES, canMove } from "./scenes.js?v=9";
 
 const $ = (id) => document.getElementById(id);
@@ -17,8 +17,7 @@ function element(tag, props = {}, ...children) {
 const normalize = (text) =>
   text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 
-// El espacio de Odoo se llamaba ac-fluid: los enlaces antiguos siguen funcionando.
-const findSpace = (id) => SPACES.find((space) => space.id === (id === "ac-fluid" ? "odoo" : id));
+const findSpace = (id) => SPACES.find((space) => space.id === id);
 
 /* Barra lateral y pestañas */
 
