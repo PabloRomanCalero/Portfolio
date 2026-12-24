@@ -1,4 +1,4 @@
-import { EMAIL, SPACES } from "./content.js?v=5";
+import { EMAIL, SPACES } from "./content.js?v=6";
 import { SCENES, canMove } from "./scenes.js";
 
 const $ = (id) => document.getElementById(id);
