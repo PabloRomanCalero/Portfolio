@@ -628,6 +628,8 @@ dialog::backdrop {
 
 .scene {
   position: relative;
+  /* Lo de dentro no debe pasar por encima del menú fijo. */
+  isolation: isolate;
   max-width: 26rem;
   margin: 1rem 0 0;
   padding: 1rem;
@@ -829,19 +831,9 @@ dialog::backdrop {
 }
 
 .post {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 6.5rem;
-  height: 8rem;
-  border-radius: 0.6rem;
-  background: #7a4390;
-  color: #fff;
-}
-
-.post svg {
-  width: 4.25rem;
-  stroke-width: 1.4;
+  height: auto;
 }
 
 .likes-side {

@@ -151,7 +151,7 @@ function likes() {
   const GOAL = 6;
   const node = scene(
     "likes",
-    `<div class="post" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3l-6 4 2.5 4L7 9.8V21h10V9.8l2.5 1.2L22 7l-6-4a4 4 0 0 1-8 0z"/></svg></div>
+    `<img class="post" src="img/chicverse.png" alt="" width="127" height="122">
     <div class="likes-side">
       <button type="button" class="like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.500C21 14.5 12 20 12 20z"/></svg><span>Me gusta</span> <b>0</b></button>
       <div class="meter" aria-hidden="true"><i></i></div>
