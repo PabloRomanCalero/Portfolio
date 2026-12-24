@@ -209,14 +209,14 @@ const fileNames = () => SPACES.map((space) => space.file.name);
 
 const COMMANDS = {
   help: () => [
-    "open <espacio>    abre un espacio, por ejemplo: open trueq",
-    "ls                lista los archivos",
-    "cat <archivo>     muestra un archivo",
-    "whoami            quién soy",
-    "contact           cómo escribirme",
-    "odoo -i pablo     instala el módulo",
-    "theme             cambia entre claro y oscuro",
-    "clear             vacía la terminal",
+    ["open <espacio>", "abre un espacio, por ejemplo: open trueq"],
+    ["ls", "lista los archivos"],
+    ["cat <archivo>", "muestra un archivo"],
+    ["whoami", "quién soy"],
+    ["contact", "cómo escribirme"],
+    ["odoo -i pablo", "instala el módulo"],
+    ["theme", "cambia entre claro y oscuro"],
+    ["clear", "vacía la terminal"],
   ],
   open: (target) => {
     const wanted = normalize(target).replace(/\s+/g, "-");
@@ -256,8 +256,13 @@ const ALIASES = {
   "odoo-bin": "odoo",
 };
 
-function print(text, className = "") {
-  $("output").append(element("div", { textContent: text, className }));
+// Una línea de texto, o un par [comando, explicación] en dos columnas.
+function print(line, className = "") {
+  $("output").append(
+    Array.isArray(line)
+      ? element("div", { className: "pair" }, element("span", { textContent: line[0] }), " ", element("span", { textContent: line[1] }))
+      : element("div", { textContent: line, className }),
+  );
 }
 
 const history = [];

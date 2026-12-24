@@ -616,6 +616,12 @@ pre code {
   white-space: pre-wrap;
 }
 
+#output .pair {
+  display: grid;
+  grid-template-columns: 14ch minmax(0, 1fr);
+  column-gap: 2ch;
+}
+
 .typed,
 .path {
   color: var(--accent);
