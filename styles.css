@@ -379,6 +379,31 @@ img.avatar {
   flex: none;
 }
 
+.code .pane-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.15rem 0.75rem;
+}
+
+.code .pane-head a {
+  margin-left: auto;
+}
+
+.readonly {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.5rem 0 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--raised);
+  font-size: 0.8125rem;
+}
+
+.readonly svg {
+  width: 0.9rem;
+}
+
 /* Conversación */
 
 .chat {
@@ -1084,6 +1109,10 @@ dialog::backdrop {
     animation-delay: calc(var(--i) * 25ms);
   }
 
+  .readonly.denied {
+    animation: denied 0.35s ease-in-out;
+  }
+
   .tab.new {
     animation: tab-in 0.3s ease-out backwards;
   }
@@ -1216,6 +1245,17 @@ dialog::backdrop {
 
   50% {
     transform: scale(1.15);
+  }
+}
+
+@keyframes denied {
+  25%,
+  75% {
+    transform: translateX(-0.25rem);
+  }
+
+  50% {
+    transform: translateX(0.25rem);
   }
 }
 

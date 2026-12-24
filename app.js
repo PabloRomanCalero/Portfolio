@@ -193,6 +193,16 @@ function renderFile() {
   $("file").scrollTo(0, 0);
 }
 
+// Como en un IDE: si intentas escribir, el aviso de solo lectura se sacude.
+$("file").addEventListener("keydown", (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if ((event.key.length > 1 || event.key === " ") && !["Backspace", "Delete", "Enter"].includes(event.key)) return;
+  const badge = $("readonly");
+  badge.classList.remove("denied");
+  void badge.offsetWidth;
+  badge.classList.add("denied");
+});
+
 /* Terminal */
 
 const fileNames = () => SPACES.map((space) => space.file.name);
