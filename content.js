@@ -21,7 +21,7 @@ export const SPACES = [
       <p>Desarrollo módulos a medida para Odoo con Python en <a href="#ac-fluid">AC Fluid Automatización</a>, en Valencia. También hago aplicaciones móviles y web, de la interfaz a la base de datos.</p>
       <p>Esto se recorre como un IDE. Cada espacio tiene una conversación y un archivo:</p>
       <ul>
-        <li><a href="#ac-fluid">Odoo</a>: experiencia en CRM, ventas, compras, inventario y sitio web</li>
+        <li><a href="#ac-fluid">Odoo</a>: experiencia modificando flujos de módulos como CRM, ventas, compras, inventario y sitio web</li>
         <li><a href="#trueq">trueq</a>: app para intercambiar productos</li>
         <li><a href="#chicverse">Chicverse</a>: tienda de moda y red social</li>
         <li><a href="#beaver-siege">Beaver Siege</a>: juego 2D</li>
