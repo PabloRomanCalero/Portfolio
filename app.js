@@ -208,17 +208,17 @@ $("file").addEventListener("keydown", (event) => {
 const fileNames = () => SPACES.map((space) => space.file.name);
 
 const COMMANDS = {
-  ayuda: () => [
-    "abrir <espacio>   abre un espacio, por ejemplo: abrir trueq",
+  help: () => [
+    "open <espacio>    abre un espacio, por ejemplo: open trueq",
     "ls                lista los archivos",
     "cat <archivo>     muestra un archivo",
-    "quien             quién soy",
-    "contacto          cómo escribirme",
+    "whoami            quién soy",
+    "contact           cómo escribirme",
     "odoo -i pablo     instala el módulo",
-    "tema              cambia entre claro y oscuro",
-    "limpiar           vacía la terminal",
+    "theme             cambia entre claro y oscuro",
+    "clear             vacía la terminal",
   ],
-  abrir: (target) => {
+  open: (target) => {
     const wanted = normalize(target).replace(/\s+/g, "-");
     const space = findSpace(wanted);
     if (!space) return [`Espacios: ${SPACES.map((item) => item.id).join(", ")}`];
@@ -230,19 +230,31 @@ const COMMANDS = {
     const space = SPACES.find(({ file }) => target && (file.name === target || file.name.endsWith(`/${target}`)));
     return space ? space.file.source.split("\n") : ["Indica un archivo de la lista:", ...fileNames()];
   },
-  quien: () => ["Pablo Román. Desarrollo en Odoo, móvil y web. Valencia, España."],
-  contacto: () => [EMAIL, "https://github.com/PabloRomanCalero"],
+  whoami: () => ["Pablo Román. Desarrollo en Odoo, móvil y web. Valencia, España."],
+  contact: () => [EMAIL, "https://github.com/PabloRomanCalero"],
   odoo: () => [
     "Cargando pablo…",
     `Dependencias resueltas. ${SPACES.length} espacios cargados.`,
-    "Módulo pablo instalado. Para ponerlo en producción: contacto",
+    "Módulo pablo instalado. Para ponerlo en producción: contact",
   ],
-  tema: () => {
+  theme: () => {
     toggleTheme();
     return ["Tema cambiado."];
   },
 };
-const ALIASES = { help: "ayuda", open: "abrir", cd: "abrir", dir: "ls", whoami: "quien", clear: "limpiar", cls: "limpiar", "odoo-bin": "odoo" };
+// Los nombres en español también funcionan.
+const ALIASES = {
+  ayuda: "help",
+  abrir: "open",
+  cd: "open",
+  dir: "ls",
+  quien: "whoami",
+  contacto: "contact",
+  tema: "theme",
+  limpiar: "clear",
+  cls: "clear",
+  "odoo-bin": "odoo",
+};
 
 function print(text, className = "") {
   $("output").append(element("div", { textContent: text, className }));
@@ -265,7 +277,7 @@ function finishBoot() {
 
 function startBoot() {
   if ($("output").childElementCount || $("screen").offsetParent === null) return;
-  const hint = "Escribe ayuda para ver los comandos.";
+  const hint = "Escribe help para ver los comandos.";
   if (!canMove()) {
     print(hint);
     return;
@@ -289,13 +301,13 @@ function run(input) {
   const name = ALIASES[normalize(first)] ?? normalize(first);
   history.push(input);
   historyIndex = history.length;
-  if (name === "limpiar") {
+  if (name === "clear") {
     $("output").replaceChildren();
     return;
   }
   print(`~/pablo $ ${input}`, "typed");
   const command = Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : null;
-  const lines = command ? command(rest.join(" ")) : [`No conozco «${first}». Escribe ayuda para ver los comandos.`];
+  const lines = command ? command(rest.join(" ")) : [`No conozco «${first}». Escribe help para ver los comandos.`];
   lines.forEach((line) => print(line));
   $("terminal-form").scrollIntoView({ block: "nearest" });
 }
