@@ -79,7 +79,7 @@ export const SPACES = [
     group: "Yo",
     title: "Odoo",
     detail: "Mi experiencia",
-    badge: "Od",
+    image: "img/odoo.svg",
     intro: `
       <h1>Odoo</h1>
       <p>Es mi trabajo en <strong>AC Fluid Automatización S.L.</strong> desde el 14 de julio de 2025. Con Odoo 17 Enterprise, programo módulos propios en Python y modifico los flujos de los que ya existen:</p>
