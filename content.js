@@ -246,6 +246,8 @@ class LimpiarDescuentosExpirados extends Command
       <h1>Beaver Siege</h1>
       <p>Juego 2D de supervivencia hecho con Unity 6 y C#. Tienes tres vidas, un arco y enemigos que llegan por oleadas hasta que se acaba el tiempo.</p>
       <p>Al caer, los enemigos dejan corazones que recuperan una vida, pero duran 10 segundos.</p>
+      <p><a class="cta" href="https://pabloromancalero.itch.io/beaver-siege">Jugar</a></p>
+      <p>Se juega en el navegador, en itch.io. Necesitas un ordenador con teclado.</p>
       <p><a href="${GITHUB}/Beaver-Siege">Ver Beaver Siege en GitHub</a></p>`,
     questions: [
       {

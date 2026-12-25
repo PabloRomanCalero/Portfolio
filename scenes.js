@@ -249,7 +249,7 @@ function game() {
   const node = scene(
     "game",
     `<canvas width="${W}" height="${H}" tabindex="0" role="img" aria-label="Minijuego: dispara a los enemigos con las flechas del teclado o tocando hacia donde quieras disparar"></canvas>
-    <div class="controls"><button type="button" class="start">Jugar</button><p class="small" aria-live="polite">Resiste ${SECONDS} segundos.</p></div>`,
+    <div class="controls"><button type="button" class="start">Probar demo</button><p class="small" aria-live="polite">Resiste ${SECONDS} segundos.</p></div>`,
   );
   const canvas = node.querySelector("canvas");
   const button = node.querySelector(".start");
@@ -351,7 +351,7 @@ function game() {
     state.mode = "off";
     if (!played) return;
     message.textContent = text;
-    button.textContent = "Jugar otra vez";
+    button.textContent = "Repetir demo";
   }
 
   function run(mode) {
