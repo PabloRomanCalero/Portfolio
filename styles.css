@@ -59,6 +59,13 @@
   display: none !important;
 }
 
+/* Sin rebote al llegar al principio o al final. Va en la raíz porque es la que
+   se desplaza en móvil; .ide no es un contenedor con scroll. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
