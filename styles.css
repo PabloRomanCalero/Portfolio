@@ -1056,12 +1056,10 @@ dialog::backdrop {
   padding: 0;
 }
 
-.scene-game canvas {
+.scene-game video {
   display: block;
   width: 100%;
-  image-rendering: pixelated;
-  outline-offset: -3px;
-  touch-action: manipulation;
+  height: auto;
 }
 
 .scene-game .controls {
@@ -1070,11 +1068,13 @@ dialog::backdrop {
   padding: 0.75rem;
 }
 
-.scene-game .start {
+.scene-game .cta,
+.scene-game .toggle {
   flex: none;
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
+}
+
+.scene-game .toggle {
+  margin-left: auto;
 }
 
 .dots {

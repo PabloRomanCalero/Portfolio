@@ -232,169 +232,23 @@ function likes() {
   };
 }
 
-/* Beaver Siege: un minijuego. Dibujos propios, no los del juego. */
-
-const SPRITES = {
-  archer: ["..gggg..", ".gggggg.", ".gssssg.", ".gsksk..", "..ssss.b", ".ggggg.b", ".gggggsb", "..g..g.b"],
-  enemy: [".r....r.", ".rrrrrr.", "rrwrrwrr", "rrrrrrrr", ".rkkkkr.", "..rrrr..", ".rr..rr."],
-  heart: [".hh.hh.", "hhhhhhh", "hhhhhhh", ".hhhhh.", "..hhh..", "...h..."],
-};
-const INK = { g: "#7ad08f", s: "#f0c9a0", k: "#1a1410", b: "#c98d4f", r: "#c65b6b", w: "#fff4e0", h: "#ff6b7a" };
-const WAYS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+/* Beaver Siege: una partida grabada del juego real */
 
 function game() {
-  const W = 160;
-  const H = 88;
-  const SECONDS = 30;
   const node = scene(
     "game",
-    `<canvas width="${W}" height="${H}" tabindex="0" role="img" aria-label="Minijuego: dispara a los enemigos con las flechas del teclado o tocando hacia donde quieras disparar"></canvas>
-    <div class="controls"><button type="button" class="start">Probar demo</button><p class="small" aria-live="polite">Resiste ${SECONDS} segundos.</p></div>`,
+    `<video src="img/beaver-siege.mp4" poster="img/beaver-siege.jpg" width="720" height="450" muted loop playsinline preload="none" aria-label="Partida de Beaver Siege: el arquero derriba a los castores que se acercan"></video>
+    <div class="controls"><a class="cta" href="https://pabloromancalero.itch.io/beaver-siege">Jugar</a><p class="small">Con ordenador y teclado.</p><button type="button" class="toggle">Ver partida</button></div>`,
   );
-  const canvas = node.querySelector("canvas");
-  const button = node.querySelector(".start");
-  const message = node.querySelector("p");
-  const pen = canvas.getContext("2d");
-  let state;
-  let frame = 0;
-
-  function reset(mode) {
-    state = { mode, time: 0, next: 0.4, lives: 3, kills: 0, cooldown: 0, hurt: 0, enemies: [], arrows: [], bits: [] };
-  }
-
-  function sprite(name, x, y) {
-    SPRITES[name].forEach((row, dy) =>
-      [...row].forEach((ink, dx) => {
-        if (ink === ".") return;
-        pen.fillStyle = INK[ink];
-        pen.fillRect(Math.round(x) + dx, Math.round(y) + dy, 1, 1);
-      }),
-    );
-  }
-
-  function draw() {
-    pen.fillStyle = "#1d3a2a";
-    pen.fillRect(0, 0, W, H);
-    pen.fillStyle = "#274b36";
-    for (let i = 0; i < 46; i += 1) pen.fillRect((i * 67) % W, (i * 41) % H, 2, 1);
-    for (const { x, y } of state.enemies) sprite("enemy", x - 4, y - 4 + (Math.floor(state.time * 6) % 2));
-    pen.fillStyle = "#f3e2b8";
-    for (const { x, y, dx } of state.arrows) pen.fillRect(Math.round(x) - (dx ? 3 : 0), Math.round(y) - (dx ? 0 : 3), dx ? 6 : 1, dx ? 1 : 6);
-    for (const bit of state.bits) {
-      pen.fillStyle = INK.r;
-      pen.fillRect(Math.round(bit.x), Math.round(bit.y), 2, 2);
-    }
-    if (state.hurt <= 0 || Math.floor(state.hurt * 5) % 2 === 0) sprite("archer", W / 2 - 4, H / 2 - 4);
-    for (let i = 0; i < state.lives; i += 1) sprite("heart", 4 + i * 9, 4);
-    if (state.mode === "play") {
-      pen.fillStyle = "#f3e2b8";
-      pen.fillRect(W - 44, 6, 40 * (1 - state.time / SECONDS), 2);
-    }
-  }
-
-  function shoot([dx, dy]) {
-    if (state.cooldown > 0) return;
-    state.cooldown = 0.22;
-    state.arrows.push({ x: W / 2, y: H / 2, dx, dy });
-  }
-
-  function update(dt) {
-    const s = state;
-    s.time += dt;
-    s.cooldown -= dt;
-    s.hurt -= dt;
-    s.next -= dt;
-    if (s.next <= 0) {
-      const [dx, dy] = Object.values(WAYS)[Math.floor(Math.random() * 4)];
-      s.enemies.push({ x: W / 2 + dx * (W / 2 + 5), y: H / 2 + dy * (H / 2 + 5), dx: -dx, dy: -dy, speed: dy ? 14 : 24 });
-      s.next = Math.max(1.3 - s.time * 0.026, 0.55);
-    }
-    for (const enemy of s.enemies) {
-      const pace = enemy.speed * (1 + s.time / 45) * dt;
-      enemy.x += enemy.dx * pace;
-      enemy.y += enemy.dy * pace;
-      if (Math.hypot(enemy.x - W / 2, enemy.y - H / 2) < 7) {
-        enemy.gone = true;
-        s.lives -= 1;
-        s.hurt = 1;
-      }
-    }
-    for (const arrow of s.arrows) {
-      arrow.x += arrow.dx * 170 * dt;
-      arrow.y += arrow.dy * 170 * dt;
-      if (arrow.x < 0 || arrow.x > W || arrow.y < 0 || arrow.y > H) arrow.gone = true;
-      const hit = s.enemies.find((enemy) => !enemy.gone && Math.hypot(enemy.x - arrow.x, enemy.y - arrow.y) < 6);
-      if (!hit || arrow.gone) continue;
-      hit.gone = arrow.gone = true;
-      s.kills += 1;
-      for (let i = 0; i < 7; i += 1) {
-        s.bits.push({ x: hit.x, y: hit.y, vx: Math.random() * 60 - 30, vy: Math.random() * 60 - 30, life: 0.4 });
-      }
-    }
-    for (const bit of s.bits) {
-      bit.x += bit.vx * dt;
-      bit.y += bit.vy * dt;
-      bit.life -= dt;
-      bit.gone = bit.life <= 0;
-    }
-    for (const list of ["enemies", "arrows", "bits"]) s[list] = s[list].filter((item) => !item.gone);
-    // En la demostración, el arquero apunta solo.
-    if (s.mode === "demo") {
-      const near = s.enemies.find((enemy) => Math.hypot(enemy.x - W / 2, enemy.y - H / 2) < 34);
-      if (near && !s.arrows.length) shoot([-near.dx, -near.dy]);
-    }
-  }
-
-  function stop(text) {
-    cancelAnimationFrame(frame);
-    const played = state.mode === "play";
-    state.mode = "off";
-    if (!played) return;
-    message.textContent = text;
-    button.textContent = "Repetir demo";
-  }
-
-  function run(mode) {
-    cancelAnimationFrame(frame);
-    reset(mode);
-    let last = performance.now();
-    const loop = (now) => {
-      // Al cambiar de espacio o de panel, la partida se acaba.
-      if (!canvas.isConnected || canvas.offsetParent === null) return stop("Partida interrumpida.");
-      update(Math.min(Math.max(now - last, 0) / 1000, 0.05));
-      last = now;
-      if (state.lives <= 0) stop(`Has caído. Enemigos derrotados: ${state.kills}.`);
-      else if (mode === "play" && state.time >= SECONDS) stop(`¡Has resistido! Enemigos derrotados: ${state.kills}.`);
-      else if (mode === "demo" && state.time >= 4.8) stop();
-      draw();
-      if (state.mode !== "off") frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-  }
-
-  button.addEventListener("click", () => {
-    message.textContent = "Dispara con las flechas o tocando hacia donde vienen.";
-    button.textContent = "Reiniciar";
-    canvas.focus({ preventScroll: true });
-    run("play");
-  });
-  canvas.addEventListener("keydown", (event) => {
-    if (state.mode !== "play" || !WAYS[event.key]) return;
-    event.preventDefault();
-    shoot(WAYS[event.key]);
-  });
-  canvas.addEventListener("pointerdown", (event) => {
-    if (state.mode !== "play") return;
-    const box = canvas.getBoundingClientRect();
-    const x = event.clientX - box.left - box.width / 2;
-    const y = event.clientY - box.top - box.height / 2;
-    shoot(Math.abs(x) > Math.abs(y) ? [Math.sign(x), 0] : [0, Math.sign(y) || 1]);
-  });
-
-  reset("off");
-  state.enemies = [{ x: 24, y: H / 2 }, { x: 132, y: H / 2 }, { x: W / 2, y: 16 }];
-  draw();
-  return { node, play: () => canMove() && run("demo") };
+  const video = node.querySelector("video");
+  const button = node.querySelector(".toggle");
+  video.muted = true;
+  video.addEventListener("play", () => (button.textContent = "Pausar"));
+  video.addEventListener("pause", () => (button.textContent = "Ver partida"));
+  // El navegador puede negarse a reproducir (ahorro de batería): queda la portada.
+  const play = () => video.play().catch(() => {});
+  button.addEventListener("click", () => (video.paused ? play() : video.pause()));
+  return { node, play: () => canMove() && play() };
 }
 
 export const SCENES = { "sobre-mi": stack, odoo: flow, trueq: swipe, chicverse: likes, "beaver-siege": game };

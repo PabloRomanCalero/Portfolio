@@ -1,5 +1,5 @@
-import { EMAIL, SPACES } from "./content.js?v=14";
-import { SCENES, canMove } from "./scenes.js?v=10";
+import { EMAIL, SPACES } from "./content.js?v=15";
+import { SCENES, canMove } from "./scenes.js?v=11";
 
 const $ = (id) => document.getElementById(id);
 const ide = $("ide");
